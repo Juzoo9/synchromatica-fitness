@@ -15,6 +15,7 @@ import hashlib
 import logging
 import os
 import sys
+import time
 
 from aiogram import Bot, Dispatcher, types
 from aiogram.enums import ParseMode
@@ -56,7 +57,7 @@ async def handle_start(message: types.Message) -> None:
     token = hashlib.sha256(f"{HASH_SALT}{user_id}".encode()).hexdigest()
 
     clean_base = WEBAPP_BASE_URL.rstrip("/") + "/"
-    personal_url = f"{clean_base}?token={token}"
+    personal_url = f"{clean_base}?token={token}&v={int(time.time())}"
 
     text = (
         f"👋 <b>Привет, {first_name}!</b>\n\n"
