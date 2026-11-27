@@ -14,31 +14,31 @@
 <title>Synchromatica Fitness — Трекер и Аналитика</title>
 <style>
   :root {
-    /* Backgrounds: Midnight Obsidian Slate (No green, clean athletic UI) */
-    --bg: #0b0f17;
-    --bg-surface: #111827;
-    --card: #161e2e;
-    --card-hover: #1d283d;
-    --card-border: rgba(148, 163, 184, 0.14);
-    --card-border-subtle: rgba(148, 163, 184, 0.07);
+    /* Backgrounds: Matte Neutral Charcoal (Like popular fitness trackers: Strong / Hevy / Whoop) */
+    --bg: #101114;
+    --bg-surface: #17181c;
+    --card: #1c1e24;
+    --card-hover: #24272f;
+    --card-border: rgba(255, 255, 255, 0.085);
+    --card-border-subtle: rgba(255, 255, 255, 0.045);
 
-    /* Typography: Crisp Slate-100 & balanced Slate-400/500 */
-    --txt: #f1f5f9;
-    --txt-muted: #94a3b8;
-    --txt-dim: #64748b;
+    /* Typography: Soft Crisp Neutral Zinc */
+    --txt: #f4f4f5;
+    --txt-muted: #a1a1aa;
+    --txt-dim: #71717a;
 
-    /* Accents: Crisp Sky Titanium Blue (Zero neon green) */
-    --acc: #38bdf8;
-    --acc-light: #7dd3fc;
-    --acc-dark: #0284c7;
-    --acc-glow: rgba(56, 189, 248, 0.14);
-    --btn-txt: #06101f;
+    /* Accents: Warm Matte Terracotta & Sand (Eye-pleasing, zero neon) */
+    --acc: #df7a58;
+    --acc-light: #eca086;
+    --acc-dark: #b85c3d;
+    --acc-glow: rgba(223, 122, 88, 0.14);
+    --btn-txt: #180b07;
 
-    /* Status accents */
-    --warn: #f59e0b;
-    --danger: #f87171;
-    --blue: #818cf8;
-    --purple: #a78bfa;
+    /* Status accents (harmonious, muted) */
+    --warn: #e3a857;
+    --danger: #e06c75;
+    --blue: #d8b480;
+    --purple: #b39ddb;
 
     /* Sizing & Touch Targets (Hick's & Fitts's Laws) */
     --radius: 20px;
@@ -59,7 +59,7 @@
   }
 
   body {
-    background: radial-gradient(1000px 500px at 50% -5%, #162238 0%, var(--bg) 60%);
+    background: radial-gradient(900px 420px at 50% -5%, #1d1b1d 0%, var(--bg) 60%);
     display: flex;
     flex-direction: column;
   }
@@ -208,7 +208,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border-subtle);
     border-radius: 12px;
     padding: 4px;
@@ -229,7 +229,7 @@
   }
   .desktop-nav-btn:hover {
     color: var(--txt);
-    background: rgba(56, 189, 248, 0.1);
+    background: rgba(223, 122, 88, 0.12);
   }
   .desktop-nav-btn.active {
     background: var(--acc);
@@ -268,15 +268,15 @@
     transition: border-color 0.2s ease;
   }
   .card:hover {
-    border-color: rgba(56, 189, 248, 0.28);
+    border-color: rgba(223, 122, 88, 0.28);
   }
   .card.highlight {
-    border-color: rgba(56, 189, 248, 0.32);
-    background: linear-gradient(160deg, #16243b 0%, var(--card) 100%);
+    border-color: rgba(223, 122, 88, 0.26);
+    background: linear-gradient(160deg, #252021 0%, var(--card) 100%);
   }
   .card.coach {
-    border-color: rgba(129, 140, 248, 0.25);
-    background: linear-gradient(165deg, #182236 0%, #111827 100%);
+    border-color: rgba(227, 168, 87, 0.24);
+    background: linear-gradient(165deg, #221f1c 0%, #17181c 100%);
   }
   .card-header {
     display: flex;
@@ -313,7 +313,7 @@
     color: var(--txt-muted);
   }
   .badge.today { background: var(--acc-glow); color: var(--acc-light); border: 1px solid var(--acc-dark); }
-  .badge.blue { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+  .badge.blue { background: rgba(216, 180, 128, 0.13); color: var(--blue); border: 1px solid rgba(216, 180, 128, 0.28); }
   .badge.overload { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
   .badge.plateau { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
 
@@ -386,7 +386,7 @@
   .day-card.active-today {
     border-color: var(--acc);
     box-shadow: none;
-    background: linear-gradient(145deg, #15253d 0%, var(--card) 100%);
+    background: linear-gradient(145deg, #252020 0%, var(--card) 100%);
   }
   .day-left {
     display: flex;
@@ -431,12 +431,12 @@
 
   /* Coach Progressive Overload Box */
   .coach-tip-box {
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.24);
+    background: rgba(223, 122, 88, 0.08);
+    border: 1px solid rgba(223, 122, 88, 0.22);
     border-radius: 12px;
     padding: 11px 13px;
     font-size: 13px;
-    color: #bae6fd;
+    color: #f3d2c6;
     margin-bottom: 12px;
     display: flex;
     align-items: flex-start;
@@ -469,7 +469,7 @@
     text-align: center;
   }
   .inp {
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 10px;
@@ -481,13 +481,13 @@
     min-height: 48px;
     -moz-appearance: textfield;
   }
-  .inp:focus { outline: none; border-color: var(--acc); background: #131c2e; }
+  .inp:focus { outline: none; border-color: var(--acc); background: #22242c; }
   .inp::-webkit-outer-spin-button, .inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
   /* Large Ergonomic Tap-to-Select Set Cells */
   .pick-btn {
     height: 48px;
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 4px 6px;
@@ -500,8 +500,8 @@
     width: 100%;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   }
-  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #131c2e; }
-  .pick-btn.filled { border-color: rgba(148, 163, 184, 0.22); }
+  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #22242c; }
+  .pick-btn.filled { border-color: rgba(255, 255, 255, 0.16); }
   .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; }
   .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); }
   .pick-ph { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); }
@@ -512,7 +512,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 12px;
@@ -578,7 +578,7 @@
     height: 46px;
     border-radius: 12px;
     border: 1px solid var(--card-border);
-    background: #0d131f;
+    background: #141519;
     color: var(--txt-muted);
     font-size: 15px;
     font-weight: 700;
@@ -598,8 +598,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(223, 122, 88, 0.09);
+    border: 1px solid rgba(223, 122, 88, 0.28);
     border-radius: 14px;
     padding: 13px 15px;
     margin-top: 14px;
@@ -651,7 +651,7 @@
     z-index: 45;
     max-width: 520px;
     margin: 0 auto;
-    background: rgba(17, 24, 39, 0.96);
+    background: rgba(26, 27, 32, 0.96);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
@@ -666,7 +666,7 @@
   #rest-bar.show { transform: translateY(0); }
   .rest-track {
     height: 5px;
-    background: #090d16;
+    background: #111216;
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 8px;
@@ -718,7 +718,7 @@
     z-index: 40;
     max-width: 540px;
     margin: 0 auto;
-    background: rgba(11, 15, 23, 0.96);
+    background: rgba(16, 17, 20, 0.96);
     border-top: 1px solid var(--card-border-subtle);
     backdrop-filter: blur(14px);
     padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
@@ -750,7 +750,7 @@
     left: 50%;
     top: calc(env(safe-area-inset-top) + 16px);
     transform: translateX(-50%) translateY(-150%);
-    background: #17253b;
+    background: #272222;
     border: 1px solid var(--acc);
     color: var(--txt);
     padding: 10px 18px;
@@ -771,7 +771,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(5, 8, 15, 0.78);
+    background: rgba(8, 8, 10, 0.75);
     backdrop-filter: blur(5px);
     display: none;
     align-items: flex-end;
@@ -781,7 +781,7 @@
   .sheet {
     width: 100%;
     max-width: 580px;
-    background: #131b2b;
+    background: #191a20;
     border: 1px solid var(--card-border);
     border-bottom: none;
     border-radius: 24px 24px 0 0;
@@ -813,7 +813,7 @@
   }
   .field-input, .field-select {
     width: 100%;
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 14px;
@@ -882,7 +882,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: #0d131f;
+    background: #141519;
     border: 1px solid var(--card-border-subtle);
     border-radius: 10px;
     padding: 10px 12px;
@@ -893,7 +893,7 @@
   .footer-lead-bar {
     margin-top: 26px;
     padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(22, 30, 46, 0.96), rgba(15, 23, 42, 0.96));
+    background: linear-gradient(135deg, rgba(28, 30, 36, 0.96), rgba(22, 23, 27, 0.96));
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -915,8 +915,8 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(223, 122, 88, 0.12);
+    border: 1px solid rgba(223, 122, 88, 0.25);
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
@@ -974,7 +974,7 @@
     position: fixed;
     inset: 0;
     z-index: 85;
-    background: rgba(5, 8, 15, 0.72);
+    background: rgba(8, 8, 10, 0.72);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -1155,8 +1155,8 @@ if (WTA) {
   try {
     WTA.ready();
     WTA.expand();
-    if (WTA.setHeaderColor) WTA.setHeaderColor('#0b0f17');
-    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#0b0f17');
+    if (WTA.setHeaderColor) WTA.setHeaderColor('#101114');
+    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#101114');
   } catch (e) {}
 }
 
@@ -2080,7 +2080,7 @@ function renderHome() {
   if (state.active) {
     const prog = state.programs.find(p => p.id === state.active.programId) || { name: 'Тренировка' };
     html += `
-      <div class="card" style="border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(160deg, #16243b 0%, var(--card) 100%);">
+      <div class="card" style="border-color: rgba(223, 122, 88, 0.35); background: linear-gradient(160deg, #262020 0%, var(--card) 100%);">
         <div style="font-size:11px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px">
           Сессия не завершена
         </div>
@@ -2097,7 +2097,7 @@ function renderHome() {
     `;
   } else {
     html += `
-      <div class="card" style="border-color: rgba(56, 189, 248, 0.22); background: var(--card);">
+      <div class="card" style="border-color: rgba(223, 122, 88, 0.22); background: var(--card);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
           <span style="font-size:11.5px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px">
             Сегодня · ${DAY_NAMES[todayCode] || 'Тренировка'}
@@ -2290,7 +2290,7 @@ function renderCoachView() {
   html += `</div>`;
 
   html += `
-    <div class="card coach" style="margin-top:16px; border-color:rgba(129, 140, 248, 0.3); background:linear-gradient(160deg, #182236 0%, #0f1624 100%)">
+    <div class="card coach" style="margin-top:16px; border-color:rgba(216, 180, 128, 0.26); background:linear-gradient(160deg, #24201c 0%, #17181c 100%)">
       <div class="card-header">
         <div class="card-title">🤖 Synchromatica AI | Автоматизация бизнеса</div>
         <span class="badge blue">@synchromatica</span>
@@ -3833,20 +3833,20 @@ function renderSvgChart(data) {
     <svg class="chart-svg" viewBox="0 0 ${w} ${h}">
       <defs>
         <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#df7a58" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#df7a58" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
-      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#1e293b" stroke-width="1"/>
-      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#1e293b" stroke-dasharray="3,3" stroke-width="1"/>
-      <path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#2a2c34" stroke-width="1"/>
+      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#2a2c34" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="${pathD}" fill="none" stroke="#df7a58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   `;
 
   points.forEach(p => {
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2.5"/>
-      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">${p.val}</text>
-      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#64748b" font-size="9.5">${p.date}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f4f4f5" stroke="#df7a58" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="700">${p.val}</text>
+      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#71717a" font-size="9.5">${p.date}</text>
     `;
   });
 
