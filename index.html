@@ -16,39 +16,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Synchromatica Fitness — Трекер и Аналитика</title>
 <style>
-  :root {
-    /* Sanzo Wada — A Dictionary of Color Combinations (Haishoku Soukan, Combination #190 + companions)
-       #111314 Black · #ebd3a2 Ivory Buff · #d96629 English Red · #a1a39a Warm Gray · #ab544d Ochre Red · #b5b1d8 Grayish Lavender */
-    --bg: #111314;
-    --bg-surface: #17191b;
-    --card: #1d2023;
-    --card-hover: #25282c;
-    --card-border: rgba(235, 211, 162, 0.13);
-    --card-border-subtle: rgba(235, 211, 162, 0.06);
+  /* Theme 1 (Default): "Фарфор и Матча" — Sanzo Wada Washi (#f7f6f1), Cossack Green (#437742), Glaucous (#b4cdc2), Deep Slate Olive (#253122) */
+  :root, :root[data-theme="matcha"] {
+    --bg: #f7f6f1;
+    --bg-ambient: radial-gradient(900px 420px at 50% -5%, #edf2eb 0%, #f7f6f1 65%);
+    --bg-surface: #efede4;
+    --card: #ffffff;
+    --card-hover: #faf9f5;
+    --card-highlight-bg: linear-gradient(160deg, #ffffff 0%, #eef4ed 100%);
+    --card-highlight-border: rgba(67, 119, 66, 0.28);
+    --card-coach-bg: linear-gradient(165deg, #ffffff 0%, #f1f5f0 100%);
+    --card-coach-border: rgba(67, 119, 66, 0.22);
+    --card-border: #e2e0d5;
+    --card-border-subtle: #eceae0;
 
-    /* Typography: Warm Washi & Sanzo Wada Warm Gray (#a1a39a) */
-    --txt: #f3efe6;
-    --txt-muted: #a1a39a;
-    --txt-dim: #757770;
+    --input-bg: #f1efe7;
+    --input-focus: #ffffff;
+    --input-filled-border: #c5cec2;
 
-    /* Primary Accent: Ivory Buff (#ebd3a2) & English Red (#d96629) — Calm, zero neon */
-    --acc: #ebd3a2;
-    --acc-light: #f3e2be;
-    --acc-dark: #c9ae79;
-    --acc-glow: rgba(235, 211, 162, 0.14);
-    --btn-txt: #111314;
+    --txt: #253122;
+    --txt-muted: #62705f;
+    --txt-dim: #889485;
 
-    /* Semantic Swatches from Sanzo Wada */
-    --warn: #d96629;      /* English Red */
-    --danger: #d47870;    /* Muted Ochre Red (#ab544d lightened for dark BG legibility) */
-    --blue: #c27544;      /* Cinnamon Rufous */
-    --purple: #b5b1d8;    /* Grayish Lavender-A */
+    --acc: #437742;
+    --acc-light: #356634;
+    --acc-dark: #2c552b;
+    --acc-glow: rgba(67, 119, 66, 0.12);
+    --btn-bg: linear-gradient(135deg, #437742, #538a52);
+    --btn-hover: #386637;
+    --btn-txt: #ffffff;
 
-    /* Sizing & Touch Targets (Hick's & Fitts's Laws) */
+    --badge-today-bg: rgba(180, 205, 194, 0.36);
+    --badge-today-txt: #254b24;
+    --badge-today-border: rgba(67, 119, 66, 0.32);
+    --badge-day-bg: rgba(180, 205, 194, 0.32);
+    --badge-day-txt: #2c4a3c;
+    --badge-day-border: rgba(67, 119, 66, 0.22);
+
+    --warn: #b66c27;
+    --danger: #ab544d;
+    --danger-bg: rgba(171, 84, 77, 0.1);
+    --danger-border: rgba(171, 84, 77, 0.28);
+    --blue: #437742;
+    --purple: #6e6694;
+
+    --tip-bg: #eff5ee;
+    --tip-border: #c8dcc6;
+    --tip-txt: #2c4a2b;
+    --tip-upgrade-bg: #fdf6ea;
+    --tip-upgrade-border: #e8cfa6;
+    --tip-upgrade-txt: #7c4d12;
+    --tip-plateau-bg: #f4f2fa;
+    --tip-plateau-border: #d8d2ec;
+    --tip-plateau-txt: #4c4373;
+
+    --navbar-bg: rgba(255, 255, 255, 0.94);
+    --restbar-bg: rgba(255, 255, 255, 0.97);
+    --rest-track-bg: #e5e3d8;
+    --toast-bg: #253122;
+    --toast-txt: #f7f6f1;
+    --sheet-bg: #ffffff;
+    --overlay-bg: rgba(24, 32, 24, 0.42);
+    --chart-line: #437742;
+    --chart-dot: #ffffff;
+    --chart-grid: #e2e0d5;
+
     --radius: 20px;
     --radius-sm: 12px;
     --radius-btn: 16px;
     --tap-target: 56px;
+    --shadow: 0 8px 24px rgba(37, 49, 34, 0.08);
+  }
+
+  /* Theme 2: "Лён и Эвкалипт" — Sanzo Wada Linen (#f4f7f5), Deep Slate Green (#112f2c), Mineral Gray (#a2b0ad) */
+  :root[data-theme="linen"] {
+    --bg: #f4f7f5;
+    --bg-ambient: radial-gradient(900px 420px at 50% -5%, #e7efea 0%, #f4f7f5 65%);
+    --bg-surface: #e9efec;
+    --card: #ffffff;
+    --card-hover: #f8fbf9;
+    --card-highlight-bg: linear-gradient(160deg, #ffffff 0%, #eaf0ed 100%);
+    --card-highlight-border: rgba(17, 47, 44, 0.25);
+    --card-coach-bg: linear-gradient(165deg, #ffffff 0%, #eef2f0 100%);
+    --card-coach-border: rgba(17, 47, 44, 0.2);
+    --card-border: #d7e0db;
+    --card-border-subtle: #e6ece9;
+
+    --input-bg: #eef3f0;
+    --input-focus: #ffffff;
+    --input-filled-border: #bccbc4;
+
+    --txt: #112f2c;
+    --txt-muted: #566b68;
+    --txt-dim: #7f918e;
+
+    --acc: #112f2c;
+    --acc-light: #18443f;
+    --acc-dark: #0c2220;
+    --acc-glow: rgba(17, 47, 44, 0.1);
+    --btn-bg: linear-gradient(135deg, #112f2c, #1f4d48);
+    --btn-hover: #19413d;
+    --btn-txt: #f4f7f5;
+
+    --badge-today-bg: rgba(162, 176, 173, 0.26);
+    --badge-today-txt: #112f2c;
+    --badge-today-border: rgba(17, 47, 44, 0.25);
+    --badge-day-bg: rgba(162, 176, 173, 0.22);
+    --badge-day-txt: #2b4744;
+    --badge-day-border: rgba(17, 47, 44, 0.18);
+
+    --warn: #a86524;
+    --danger: #ab544d;
+    --danger-bg: rgba(171, 84, 77, 0.1);
+    --danger-border: rgba(171, 84, 77, 0.28);
+    --blue: #1f4d48;
+    --purple: #646082;
+
+    --tip-bg: #ebf2ee;
+    --tip-border: #c7d8d1;
+    --tip-txt: #173c38;
+    --tip-upgrade-bg: #fdf6ea;
+    --tip-upgrade-border: #e8cfa6;
+    --tip-upgrade-txt: #7c4d12;
+    --tip-plateau-bg: #f2f2f7;
+    --tip-plateau-border: #d4d3e3;
+    --tip-plateau-txt: #454166;
+
+    --navbar-bg: rgba(255, 255, 255, 0.94);
+    --restbar-bg: rgba(255, 255, 255, 0.97);
+    --rest-track-bg: #dce4df;
+    --toast-bg: #112f2c;
+    --toast-txt: #f4f7f5;
+    --sheet-bg: #ffffff;
+    --overlay-bg: rgba(17, 47, 44, 0.42);
+    --chart-line: #1f4d48;
+    --chart-dot: #ffffff;
+    --chart-grid: #d7e0db;
+  }
+
+  /* Theme 3: "Олива и Шалфей" — Sanzo Wada Deep Slate Olive (#161d17), Glaucous Green (#b4cdc2), Off-White (#f4f3ee) */
+  :root[data-theme="olive"] {
+    --bg: #161d17;
+    --bg-ambient: radial-gradient(900px 420px at 50% -5%, #202b22 0%, #161d17 60%);
+    --bg-surface: #1b241c;
+    --card: #1f2820;
+    --card-hover: #263228;
+    --card-highlight-bg: linear-gradient(160deg, #273529 0%, #1f2820 100%);
+    --card-highlight-border: rgba(180, 205, 194, 0.26);
+    --card-coach-bg: linear-gradient(165deg, #253227 0%, #1b241c 100%);
+    --card-coach-border: rgba(180, 205, 194, 0.2);
+    --card-border: rgba(180, 205, 194, 0.14);
+    --card-border-subtle: rgba(180, 205, 194, 0.07);
+
+    --input-bg: #131914;
+    --input-focus: #182119;
+    --input-filled-border: rgba(180, 205, 194, 0.28);
+
+    --txt: #f4f3ee;
+    --txt-muted: #9aaa9e;
+    --txt-dim: #6c7d70;
+
+    --acc: #b4cdc2;
+    --acc-light: #cfe0d8;
+    --acc-dark: #8eab9e;
+    --acc-glow: rgba(180, 205, 194, 0.15);
+    --btn-bg: linear-gradient(135deg, #b4cdc2, #cadfd6);
+    --btn-hover: #cadfd6;
+    --btn-txt: #161d17;
+
+    --badge-today-bg: rgba(180, 205, 194, 0.14);
+    --badge-today-txt: #cfe0d8;
+    --badge-today-border: rgba(180, 205, 194, 0.3);
+    --badge-day-bg: rgba(180, 205, 194, 0.12);
+    --badge-day-txt: #b4cdc2;
+    --badge-day-border: rgba(180, 205, 194, 0.24);
+
+    --warn: #d9a45b;
+    --danger: #df867e;
+    --danger-bg: rgba(171, 84, 77, 0.16);
+    --danger-border: rgba(171, 84, 77, 0.35);
+    --blue: #b4cdc2;
+    --purple: #b5b1d8;
+
+    --tip-bg: rgba(180, 205, 194, 0.09);
+    --tip-border: rgba(180, 205, 194, 0.22);
+    --tip-txt: #cfe0d8;
+    --tip-upgrade-bg: rgba(217, 164, 91, 0.12);
+    --tip-upgrade-border: rgba(217, 164, 91, 0.34);
+    --tip-upgrade-txt: #f3d29b;
+    --tip-plateau-bg: rgba(181, 177, 216, 0.1);
+    --tip-plateau-border: rgba(181, 177, 216, 0.3);
+    --tip-plateau-txt: #d6d3eb;
+
+    --navbar-bg: rgba(22, 29, 23, 0.96);
+    --restbar-bg: rgba(27, 36, 28, 0.96);
+    --rest-track-bg: #111612;
+    --toast-bg: #263328;
+    --toast-txt: #f4f3ee;
+    --sheet-bg: #1c251d;
+    --overlay-bg: rgba(10, 14, 10, 0.72);
+    --chart-line: #b4cdc2;
+    --chart-dot: #161d17;
+    --chart-grid: #2d3a2f;
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 
@@ -63,7 +232,7 @@
   }
 
   body {
-    background: radial-gradient(900px 420px at 50% -5%, #211f1b 0%, var(--bg) 60%);
+    background: var(--bg-ambient);
     display: flex;
     flex-direction: column;
   }
@@ -211,7 +380,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border-subtle);
     border-radius: 12px;
     padding: 4px;
@@ -232,7 +401,7 @@
   }
   .desktop-nav-btn:hover {
     color: var(--txt);
-    background: rgba(235, 211, 162, 0.12);
+    background: var(--acc-glow);
   }
   .desktop-nav-btn.active {
     background: var(--acc);
@@ -271,15 +440,15 @@
     transition: border-color 0.2s ease;
   }
   .card:hover {
-    border-color: rgba(235, 211, 162, 0.3);
+    border-color: var(--card-highlight-border);
   }
   .card.highlight {
-    border-color: rgba(235, 211, 162, 0.28);
-    background: linear-gradient(160deg, #26241f 0%, var(--card) 100%);
+    border-color: var(--card-highlight-border);
+    background: var(--card-highlight-bg);
   }
   .card.coach {
-    border-color: rgba(217, 102, 41, 0.28);
-    background: linear-gradient(165deg, #241e1a 0%, var(--bg-surface) 100%);
+    border-color: var(--card-coach-border);
+    background: var(--card-coach-bg);
   }
   .card-header {
     display: flex;
@@ -315,10 +484,10 @@
     background: var(--card-border);
     color: var(--txt-muted);
   }
-  .badge.today { background: var(--acc-glow); color: var(--acc-light); border: 1px solid var(--acc-dark); }
-  .badge.blue { background: rgba(194, 117, 68, 0.14); color: #e29b6f; border: 1px solid rgba(194, 117, 68, 0.3); }
-  .badge.overload { background: rgba(217, 102, 41, 0.16); color: #f08e59; border: 1px solid rgba(217, 102, 41, 0.38); }
-  .badge.plateau { background: rgba(181, 177, 216, 0.14); color: var(--purple); border: 1px solid rgba(181, 177, 216, 0.35); }
+  .badge.today { background: var(--badge-today-bg); color: var(--badge-today-txt); border: 1px solid var(--badge-today-border); }
+  .badge.blue { background: var(--badge-day-bg); color: var(--badge-day-txt); border: 1px solid var(--badge-day-border); }
+  .badge.overload { background: var(--tip-upgrade-bg); color: var(--tip-upgrade-txt); border: 1px solid var(--tip-upgrade-border); }
+  .badge.plateau { background: var(--tip-plateau-bg); color: var(--tip-plateau-txt); border: 1px solid var(--tip-plateau-border); }
 
   /* Buttons (Larger, easy-to-hit gym sizing) */
   .btn {
@@ -331,7 +500,7 @@
     padding: 14px 18px;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--acc), var(--acc-light));
+    background: var(--btn-bg);
     color: var(--btn-txt);
     font-size: 15.5px;
     font-weight: 700;
@@ -339,7 +508,7 @@
     letter-spacing: 0.1px;
     transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   }
-  .btn:hover { background: var(--acc-light); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+  .btn:hover { background: var(--btn-hover); box-shadow: var(--shadow); }
   .btn:active { transform: scale(0.98); }
   .btn.ghost {
     background: var(--card-border-subtle);
@@ -357,12 +526,13 @@
     border-radius: 12px;
   }
   .btn.warn {
-    background: rgba(171, 84, 77, 0.15);
+    background: var(--danger-bg);
     color: var(--danger);
-    border: 1px solid rgba(171, 84, 77, 0.35);
+    border: 1px solid var(--danger-border);
   }
   .btn.warn:hover {
-    background: rgba(171, 84, 77, 0.26);
+    background: var(--danger-bg);
+    opacity: 0.9;
     box-shadow: none;
   }
 
@@ -389,7 +559,7 @@
   .day-card.active-today {
     border-color: var(--acc);
     box-shadow: none;
-    background: linear-gradient(145deg, #27241e 0%, var(--card) 100%);
+    background: var(--card-highlight-bg);
   }
   .day-left {
     display: flex;
@@ -434,12 +604,12 @@
 
   /* Coach Progressive Overload Box */
   .coach-tip-box {
-    background: rgba(235, 211, 162, 0.08);
-    border: 1px solid rgba(235, 211, 162, 0.22);
+    background: var(--tip-bg);
+    border: 1px solid var(--tip-border);
     border-radius: 12px;
     padding: 11px 13px;
     font-size: 13px;
-    color: #ebd3a2;
+    color: var(--tip-txt);
     margin-bottom: 12px;
     display: flex;
     align-items: flex-start;
@@ -447,14 +617,14 @@
     line-height: 1.45;
   }
   .coach-tip-box.upgrade {
-    background: rgba(217, 102, 41, 0.1);
-    border-color: rgba(217, 102, 41, 0.34);
-    color: #f4b28d;
+    background: var(--tip-upgrade-bg);
+    border-color: var(--tip-upgrade-border);
+    color: var(--tip-upgrade-txt);
   }
   .coach-tip-box.plateau {
-    background: rgba(181, 177, 216, 0.09);
-    border-color: rgba(181, 177, 216, 0.3);
-    color: #d6d3eb;
+    background: var(--tip-plateau-bg);
+    border-color: var(--tip-plateau-border);
+    color: var(--tip-plateau-txt);
   }
   .coach-tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
 
@@ -472,7 +642,7 @@
     text-align: center;
   }
   .inp {
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 10px;
@@ -484,13 +654,13 @@
     min-height: 48px;
     -moz-appearance: textfield;
   }
-  .inp:focus { outline: none; border-color: var(--acc); background: #24272b; }
+  .inp:focus { outline: none; border-color: var(--acc); background: var(--input-focus); }
   .inp::-webkit-outer-spin-button, .inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
   /* Large Ergonomic Tap-to-Select Set Cells */
   .pick-btn {
     height: 48px;
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 4px 6px;
@@ -503,8 +673,8 @@
     width: 100%;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   }
-  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #24272b; }
-  .pick-btn.filled { border-color: rgba(255, 255, 255, 0.16); }
+  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: var(--input-focus); }
+  .pick-btn.filled { border-color: var(--input-filled-border); }
   .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; }
   .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); }
   .pick-ph { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); }
@@ -515,7 +685,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 12px;
@@ -581,7 +751,7 @@
     height: 46px;
     border-radius: 12px;
     border: 1px solid var(--card-border);
-    background: #141618;
+    background: var(--input-bg);
     color: var(--txt-muted);
     font-size: 15px;
     font-weight: 700;
@@ -601,8 +771,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(235, 211, 162, 0.09);
-    border: 1px solid rgba(235, 211, 162, 0.28);
+    background: var(--tip-bg);
+    border: 1px solid var(--tip-border);
     border-radius: 14px;
     padding: 13px 15px;
     margin-top: 14px;
@@ -623,7 +793,7 @@
     transition: all 0.15s ease;
   }
   .check-btn.done {
-    background: linear-gradient(135deg, var(--acc), var(--acc-light));
+    background: var(--btn-bg);
     color: var(--btn-txt);
     border-color: var(--acc);
     box-shadow: 0 2px 10px var(--acc-glow);
@@ -654,10 +824,10 @@
     z-index: 45;
     max-width: 520px;
     margin: 0 auto;
-    background: rgba(23, 25, 27, 0.96);
+    background: var(--restbar-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--shadow);
     backdrop-filter: blur(14px);
     padding: 10px 16px;
     transform: translateY(160%);
@@ -669,7 +839,7 @@
   #rest-bar.show { transform: translateY(0); }
   .rest-track {
     height: 5px;
-    background: #111314;
+    background: var(--rest-track-bg);
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 8px;
@@ -721,7 +891,7 @@
     z-index: 40;
     max-width: 540px;
     margin: 0 auto;
-    background: rgba(17, 19, 20, 0.96);
+    background: var(--navbar-bg);
     border-top: 1px solid var(--card-border-subtle);
     backdrop-filter: blur(14px);
     padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
@@ -753,9 +923,9 @@
     left: 50%;
     top: calc(env(safe-area-inset-top) + 16px);
     transform: translateX(-50%) translateY(-150%);
-    background: #24221d;
+    background: var(--toast-bg);
     border: 1px solid var(--acc);
-    color: var(--txt);
+    color: var(--toast-txt);
     padding: 10px 18px;
     border-radius: 12px;
     font-size: 13.5px;
@@ -774,7 +944,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(8, 8, 10, 0.75);
+    background: var(--overlay-bg);
     backdrop-filter: blur(5px);
     display: none;
     align-items: flex-end;
@@ -784,7 +954,7 @@
   .sheet {
     width: 100%;
     max-width: 580px;
-    background: #1b1d20;
+    background: var(--sheet-bg);
     border: 1px solid var(--card-border);
     border-bottom: none;
     border-radius: 24px 24px 0 0;
@@ -816,7 +986,7 @@
   }
   .field-input, .field-select {
     width: 100%;
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 14px;
@@ -885,7 +1055,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: #141618;
+    background: var(--input-bg);
     border: 1px solid var(--card-border-subtle);
     border-radius: 10px;
     padding: 10px 12px;
@@ -896,10 +1066,10 @@
   .footer-lead-bar {
     margin-top: 26px;
     padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(29, 32, 35, 0.96), rgba(23, 25, 27, 0.96));
+    background: var(--card-coach-bg);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--shadow);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -918,12 +1088,12 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: rgba(235, 211, 162, 0.12);
-    border: 1px solid rgba(235, 211, 162, 0.26);
+    background: var(--badge-today-bg);
+    border: 1px solid var(--badge-today-border);
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--acc-light);
+    color: var(--badge-today-txt);
     letter-spacing: 0.5px;
     text-transform: uppercase;
     margin-bottom: 10px;
@@ -950,7 +1120,7 @@
     max-width: 320px;
     margin: 0 auto;
     padding: 10px 18px;
-    background: linear-gradient(135deg, var(--acc), var(--acc-dark));
+    background: var(--btn-bg);
     color: var(--btn-txt) !important;
     font-size: 13.5px;
     font-weight: 700;
@@ -977,7 +1147,7 @@
     position: fixed;
     inset: 0;
     z-index: 85;
-    background: rgba(8, 8, 10, 0.72);
+    background: var(--overlay-bg);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -1064,6 +1234,20 @@
   .legal-footer-link:hover {
     opacity: 1;
     color: var(--acc-light);
+  }
+
+  /* Compact Dual-Swatch Theme Switcher */
+  .theme-swatch-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--bg) 50%, var(--acc) 50%);
+    border: 1.5px solid var(--acc);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  @media (max-width: 390px) {
+    .hide-xs { display: none; }
   }
 
 </style>
@@ -1154,14 +1338,53 @@
 const WTA = (window.Telegram && window.Telegram.WebApp) || null;
 const isTelegramWebApp = !!(WTA && WTA.initData);
 
+const THEMES = [
+  { id: 'matcha', shortName: 'Матча',  name: 'Фарфор и Матча (светлая)', bg: '#f7f6f1', acc: '#437742', label: 'Washi · Cossack Green' },
+  { id: 'linen',  shortName: 'Лён',    name: 'Лён и Эвкалипт (светлая)', bg: '#f4f7f5', acc: '#112f2c', label: 'Linen · Deep Slate Green' },
+  { id: 'olive',  shortName: 'Олива',  name: 'Олива и Шалфей (тёмная)',  bg: '#161d17', acc: '#b4cdc2', label: 'Deep Olive · Glaucous' }
+];
+let currentTheme = 'matcha';
+
+function getActiveTheme() {
+  return THEMES.find(t => t.id === currentTheme) || THEMES[0];
+}
+
+function applyTheme(themeId, silent = false) {
+  const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+  currentTheme = t.id;
+  document.documentElement.setAttribute('data-theme', t.id);
+  try { localStorage.setItem('insy_theme', t.id); } catch(e) {}
+  if (WTA) {
+    try {
+      if (WTA.setHeaderColor) WTA.setHeaderColor(t.bg);
+      if (WTA.setBackgroundColor) WTA.setBackgroundColor(t.bg);
+    } catch (e) {}
+  }
+  if (!silent) {
+    if (typeof Haptic !== 'undefined') Haptic.tick();
+    if (typeof toast === 'function') toast('Тема: ' + t.name);
+    if (typeof render === 'function') render();
+  }
+}
+
+function cycleTheme() {
+  const idx = THEMES.findIndex(t => t.id === currentTheme);
+  const next = THEMES[(idx + 1) % THEMES.length];
+  applyTheme(next.id, false);
+}
+
 if (WTA) {
   try {
     WTA.ready();
     WTA.expand();
-    if (WTA.setHeaderColor) WTA.setHeaderColor('#111314');
-    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#111314');
   } catch (e) {}
 }
+
+(function initSavedTheme() {
+  let saved = 'matcha';
+  try { saved = localStorage.getItem('insy_theme') || 'matcha'; } catch(e) {}
+  applyTheme(saved, true);
+})();
 
 
 /* Telegram Native BackButton & Closing Confirmation Handlers (iOS & Android) */
@@ -1856,12 +2079,15 @@ function renderHeaderTop() {
         <button class="desktop-nav-btn ${curView === 'history' ? 'active' : ''}" data-view="history" onclick="setView('history')">📜 История</button>
       </div>
 
-      <div style="display:flex; align-items:center; gap:8px">
-        <button class="chip" onclick="openProfileModal()" title="Защищённая личная ссылка" style="display:flex; align-items:center; gap:4px">
-          <span>🔒</span>
-          <span>${badgeLabel}</span>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0">
+        <button class="iconbtn sm" onclick="cycleTheme()" title="Сменить тему: ${esc(getActiveTheme().name)}" aria-label="Сменить тему">
+          <span class="theme-swatch-icon"></span>
         </button>
-        <button class="iconbtn" onclick="openNewProgramModal()" title="Добавить тренировку">+</button>
+        <button class="chip" onclick="openProfileModal()" title="Защищённая личная ссылка" style="display:flex; align-items:center; gap:4px; padding:7px 9px; font-size:12px">
+          <span>🔒</span>
+          <span class="hide-xs">${badgeLabel}</span>
+        </button>
+        <button class="iconbtn sm" onclick="openNewProgramModal()" title="Добавить тренировку" style="font-size:18px">+</button>
       </div>
     </div>
   `;
@@ -1922,6 +2148,18 @@ function openProfileModal() {
     </div>
 
     <div class="field">
+      <label class="field-label">Оформление (Сандзо Вада)</label>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px">
+        ${THEMES.map(t => `
+          <button type="button" class="chip ${currentTheme === t.id ? 'active' : ''}" style="padding:10px 6px; font-size:12px; display:flex; align-items:center; justify-content:center; gap:5px" onclick="applyTheme('${t.id}'); openProfileModal();">
+            <span style="width:11px; height:11px; border-radius:50%; background:linear-gradient(135deg, ${t.bg} 50%, ${t.acc} 50%); border:1px solid rgba(128,128,128,0.45); flex-shrink:0"></span>
+            <span>${esc(t.shortName)}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="field">
       <label class="field-label">Персональная зашифрованная ссылка для ПК</label>
       <input type="text" id="personalLinkInput" class="field-input" readonly value="${personalUrl}">
     </div>
@@ -1975,7 +2213,7 @@ function renderFooterLeadBar() {
         <span>Связаться с разработчиком</span>
         <span style="font-size:15px">→</span>
       </a>
-      <div class="footer-lead-sub">Zero-backend · AES-256 · Палитра Сандзо Вада (№190)</div>
+      <div class="footer-lead-sub">Zero-backend · AES-256 · Сандзо Вада: ${esc(getActiveTheme().label)}</div>
       <div style="text-align:center; margin-top:10px">
         <button type="button" class="legal-footer-link" onclick="openLegalPolicySheet()">Политика конфиденциальности (152-ФЗ)</button>
       </div>
@@ -2083,7 +2321,7 @@ function renderHome() {
   if (state.active) {
     const prog = state.programs.find(p => p.id === state.active.programId) || { name: 'Тренировка' };
     html += `
-      <div class="card" style="border-color: rgba(235, 211, 162, 0.35); background: linear-gradient(160deg, #26241f 0%, var(--card) 100%);">
+      <div class="card highlight" style="border-color: var(--acc);">
         <div style="font-size:11px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px">
           Сессия не завершена
         </div>
@@ -2100,7 +2338,7 @@ function renderHome() {
     `;
   } else {
     html += `
-      <div class="card" style="border-color: rgba(235, 211, 162, 0.22); background: var(--card);">
+      <div class="card highlight">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
           <span style="font-size:11.5px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px">
             Сегодня · ${DAY_NAMES[todayCode] || 'Тренировка'}
@@ -2293,7 +2531,7 @@ function renderCoachView() {
   html += `</div>`;
 
   html += `
-    <div class="card coach" style="margin-top:16px; border-color:rgba(217, 102, 41, 0.28); background:linear-gradient(160deg, #241e1a 0%, #17191b 100%)">
+    <div class="card coach" style="margin-top:16px">
       <div class="card-header">
         <div class="card-title">🤖 Synchromatica AI | Автоматизация бизнеса</div>
         <span class="badge blue">@synchromatica</span>
@@ -3836,20 +4074,20 @@ function renderSvgChart(data) {
     <svg class="chart-svg" viewBox="0 0 ${w} ${h}">
       <defs>
         <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d96629" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="#d96629" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="var(--chart-line)" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="var(--chart-line)" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
-      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#2b2d2f" stroke-width="1"/>
-      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#2b2d2f" stroke-dasharray="3,3" stroke-width="1"/>
-      <path d="${pathD}" fill="none" stroke="#d96629" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="var(--chart-grid)" stroke-width="1"/>
+      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="var(--chart-grid)" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="${pathD}" fill="none" stroke="var(--chart-line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   `;
 
   points.forEach(p => {
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ebd3a2" stroke="#d96629" stroke-width="2.5"/>
-      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#ebd3a2" font-size="11" font-weight="700">${p.val}</text>
-      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#a1a39a" font-size="9.5">${p.date}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--chart-dot)" stroke="var(--chart-line)" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="var(--acc-light)" font-size="11" font-weight="700">${p.val}</text>
+      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="var(--txt-muted)" font-size="9.5">${p.date}</text>
     `;
   });
 
