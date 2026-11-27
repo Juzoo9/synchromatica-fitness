@@ -14,30 +14,31 @@
 <title>Synchromatica Fitness — Трекер и Аналитика</title>
 <style>
   :root {
-    /* Backgrounds: Deep calm forest pine */
-    --bg: #09130e;
-    --bg-surface: #0e1c15;
-    --card: #12221a;
-    --card-hover: #16281f;
-    --card-border: rgba(162, 199, 178, 0.08);
-    --card-border-subtle: rgba(162, 199, 178, 0.04);
+    /* Backgrounds: Midnight Obsidian Slate (No green, clean athletic UI) */
+    --bg: #0b0f17;
+    --bg-surface: #111827;
+    --card: #161e2e;
+    --card-hover: #1d283d;
+    --card-border: rgba(148, 163, 184, 0.14);
+    --card-border-subtle: rgba(148, 163, 184, 0.07);
 
-    /* Typography: Off-white/cream headers, soft muted secondary */
-    --txt: #f3f6f4;
-    --txt-muted: #829b8d;
-    --txt-dim: #556c60;
+    /* Typography: Crisp Slate-100 & balanced Slate-400/500 */
+    --txt: #f1f5f9;
+    --txt-muted: #94a3b8;
+    --txt-dim: #64748b;
 
-    /* Accents: Soft pastel sage and mint (Strictly non-neon) */
-    --acc: #88c2a2;
-    --acc-light: #a9d9c0;
-    --acc-dark: #6fa88a;
-    --acc-glow: rgba(136, 194, 162, 0.12);
+    /* Accents: Crisp Sky Titanium Blue (Zero neon green) */
+    --acc: #38bdf8;
+    --acc-light: #7dd3fc;
+    --acc-dark: #0284c7;
+    --acc-glow: rgba(56, 189, 248, 0.14);
+    --btn-txt: #06101f;
 
-    /* Status accents (muted & calm) */
-    --warn: #d4a373;
-    --danger: #cf7373;
-    --blue: #7da5b8;
-    --purple: #9b8ab4;
+    /* Status accents */
+    --warn: #f59e0b;
+    --danger: #f87171;
+    --blue: #818cf8;
+    --purple: #a78bfa;
 
     /* Sizing & Touch Targets (Hick's & Fitts's Laws) */
     --radius: 20px;
@@ -58,7 +59,7 @@
   }
 
   body {
-    background: radial-gradient(1000px 500px at 50% -5%, #13241b 0%, var(--bg) 60%);
+    background: radial-gradient(1000px 500px at 50% -5%, #162238 0%, var(--bg) 60%);
     display: flex;
     flex-direction: column;
   }
@@ -207,7 +208,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #09170f;
+    background: #0d131f;
     border: 1px solid var(--card-border-subtle);
     border-radius: 12px;
     padding: 4px;
@@ -228,54 +229,54 @@
   }
   .desktop-nav-btn:hover {
     color: var(--txt);
-    background: rgba(46, 204, 113, 0.08);
+    background: rgba(56, 189, 248, 0.1);
   }
   .desktop-nav-btn.active {
     background: var(--acc);
-    color: #03140a;
+    color: var(--btn-txt);
     font-weight: 700;
   }
 
-  /* Icon Buttons */
+  /* Icon Buttons (Larger touch targets for gym use) */
   .iconbtn {
     background: var(--card);
     border: 1px solid var(--card-border);
     color: var(--txt);
     border-radius: 12px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 17px;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.15s ease;
     flex-shrink: 0;
   }
   .iconbtn:active { transform: scale(0.92); }
-  .iconbtn.sm { width: 34px; height: 34px; font-size: 14px; border-radius: 9px; }
+  .iconbtn.sm { width: 38px; height: 38px; font-size: 15px; border-radius: 10px; }
 
   /* Cards */
   .card {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
     position: relative;
     overflow: hidden;
     transition: border-color 0.2s ease;
   }
   .card:hover {
-    border-color: #214b34;
+    border-color: rgba(56, 189, 248, 0.28);
   }
   .card.highlight {
-    border-color: var(--acc-dark);
-    background: linear-gradient(160deg, #102d1d 0%, var(--card) 100%);
+    border-color: rgba(56, 189, 248, 0.32);
+    background: linear-gradient(160deg, #16243b 0%, var(--card) 100%);
   }
   .card.coach {
-    border-color: #2a5038;
-    background: linear-gradient(165deg, #0f2b1c 0%, #0d1e15 100%);
+    border-color: rgba(129, 140, 248, 0.25);
+    background: linear-gradient(165deg, #182236 0%, #111827 100%);
   }
   .card-header {
     display: flex;
@@ -316,19 +317,20 @@
   .badge.overload { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
   .badge.plateau { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
 
-  /* Buttons */
+  /* Buttons (Larger, easy-to-hit gym sizing) */
   .btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    padding: 13px 18px;
+    min-height: 50px;
+    padding: 14px 18px;
     border: none;
-    border-radius: 13px;
+    border-radius: 14px;
     background: linear-gradient(135deg, var(--acc), var(--acc-light));
-    color: #03140a;
-    font-size: 14.5px;
+    color: var(--btn-txt);
+    font-size: 15.5px;
     font-weight: 700;
     cursor: pointer;
     letter-spacing: 0.1px;
@@ -346,9 +348,10 @@
     box-shadow: none;
   }
   .btn.sm {
-    padding: 9px 13px;
-    font-size: 13px;
-    border-radius: 10px;
+    min-height: 44px;
+    padding: 11px 15px;
+    font-size: 14px;
+    border-radius: 12px;
   }
   .btn.warn {
     background: rgba(239, 68, 68, 0.12);
@@ -365,8 +368,9 @@
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    padding: 16px 18px;
+    min-height: 68px;
+    margin-bottom: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
@@ -375,14 +379,14 @@
     gap: 12px;
   }
   .day-card:hover {
-    border-color: #275a3e;
+    border-color: var(--acc-dark);
     transform: translateY(-1px);
   }
   .day-card:active { transform: scale(0.99); }
   .day-card.active-today {
     border-color: var(--acc);
     box-shadow: none;
-    background: linear-gradient(145deg, #102a1c 0%, var(--card) 100%);
+    background: linear-gradient(145deg, #15253d 0%, var(--card) 100%);
   }
   .day-left {
     display: flex;
@@ -412,28 +416,28 @@
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
-    padding: 15px;
-    margin-bottom: 14px;
+    padding: 18px 15px;
+    margin-bottom: 16px;
   }
   .exblk-hd {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
-  .ex-name { font-size: 16px; font-weight: 700; color: var(--txt); }
-  .ex-sub { font-size: 12px; color: var(--txt-muted); margin-top: 2px; }
+  .ex-name { font-size: 17.5px; font-weight: 700; color: var(--txt); line-height: 1.3; }
+  .ex-sub { font-size: 13px; color: var(--txt-muted); margin-top: 4px; }
 
   /* Coach Progressive Overload Box */
   .coach-tip-box {
-    background: #0a1f13;
-    border: 1px solid #1a4a2d;
-    border-radius: 11px;
-    padding: 9px 12px;
-    font-size: 12.5px;
-    color: #a4ddbd;
-    margin-bottom: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: #bae6fd;
+    margin-bottom: 12px;
     display: flex;
     align-items: flex-start;
     gap: 8px;
@@ -453,39 +457,161 @@
 
   .setrow {
     display: grid;
-    grid-template-columns: 24px 1fr 1fr 82px 34px;
-    gap: 8px;
+    grid-template-columns: 22px 1fr 1fr 88px 38px;
+    gap: 7px;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .set-idx {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--txt-dim);
     text-align: center;
   }
   .inp {
-    background: #07150e;
+    background: #0d131f;
     border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px 8px;
+    border-radius: 12px;
+    padding: 12px 10px;
     color: var(--txt);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     text-align: center;
     width: 100%;
+    min-height: 48px;
     -moz-appearance: textfield;
   }
-  .inp:focus { outline: none; border-color: var(--acc); background: #0a1c13; }
+  .inp:focus { outline: none; border-color: var(--acc); background: #131c2e; }
   .inp::-webkit-outer-spin-button, .inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
+  /* Large Ergonomic Tap-to-Select Set Cells */
+  .pick-btn {
+    height: 48px;
+    background: #0d131f;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 4px 6px;
+    color: var(--txt);
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #131c2e; }
+  .pick-btn.filled { border-color: rgba(148, 163, 184, 0.22); }
+  .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; }
+  .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); }
+  .pick-ph { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); }
+
+  /* Thumb Picker Controls */
+  .picker-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #0d131f;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .picker-step-main {
+    width: 56px;
+    height: 54px;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--txt);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .picker-step-main:active { transform: scale(0.94); border-color: var(--acc); background: var(--card-hover); }
+  .picker-display {
+    text-align: center;
+    flex: 1;
+  }
+  .picker-display-val {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--acc-light);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .picker-display-unit {
+    font-size: 12.5px;
+    color: var(--txt-muted);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .picker-steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .picker-step-sm {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--txt);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .picker-step-sm:active { transform: scale(0.95); border-color: var(--acc); }
+  .picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .picker-preset {
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: #0d131f;
+    color: var(--txt-muted);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .picker-preset.active {
+    background: var(--acc-glow);
+    border-color: var(--acc);
+    color: var(--acc-light);
+  }
+  .picker-preset:active { transform: scale(0.95); }
+
+  /* Pin Changes Banner */
+  .pin-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-top: 14px;
+  }
+
   .check-btn {
-    height: 38px;
+    height: 48px;
     background: var(--card-border-subtle);
     border: 1px solid var(--card-border);
     color: var(--txt-muted);
-    border-radius: 10px;
-    font-size: 13px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -495,25 +621,26 @@
   }
   .check-btn.done {
     background: linear-gradient(135deg, var(--acc), var(--acc-light));
-    color: #03140a;
+    color: var(--btn-txt);
     border-color: var(--acc);
-    box-shadow: 0 0 12px var(--acc-glow);
+    box-shadow: 0 2px 10px var(--acc-glow);
   }
 
   .add-set-btn {
     width: 100%;
-    padding: 10px;
+    min-height: 46px;
+    padding: 12px;
     border: 1px dashed var(--card-border);
     background: transparent;
     color: var(--acc-light);
-    border-radius: 10px;
-    font-size: 13px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     margin-top: 4px;
     transition: background 0.15s ease;
   }
-  .add-set-btn:hover { background: rgba(136, 194, 162, 0.12); }
+  .add-set-btn:hover { background: var(--acc-glow); }
 
   /* Rest Timer Overlay Bar */
   #rest-bar {
@@ -524,7 +651,7 @@
     z-index: 45;
     max-width: 520px;
     margin: 0 auto;
-    background: rgba(12, 28, 19, 0.96);
+    background: rgba(17, 24, 39, 0.96);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
@@ -538,8 +665,8 @@
   }
   #rest-bar.show { transform: translateY(0); }
   .rest-track {
-    height: 4px;
-    background: #08150e;
+    height: 5px;
+    background: #090d16;
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 8px;
@@ -568,9 +695,9 @@
     background: var(--card);
     border: 1px solid var(--card-border);
     color: var(--txt-muted);
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 12px;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s ease;
@@ -578,7 +705,7 @@
   .chip:hover { color: var(--txt); }
   .chip.active {
     background: var(--acc);
-    color: #03140a;
+    color: var(--btn-txt);
     border-color: var(--acc);
   }
 
@@ -591,7 +718,7 @@
     z-index: 40;
     max-width: 540px;
     margin: 0 auto;
-    background: rgba(7, 16, 11, 0.95);
+    background: rgba(11, 15, 23, 0.96);
     border-top: 1px solid var(--card-border-subtle);
     backdrop-filter: blur(14px);
     padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
@@ -623,7 +750,7 @@
     left: 50%;
     top: calc(env(safe-area-inset-top) + 16px);
     transform: translateX(-50%) translateY(-150%);
-    background: #143522;
+    background: #17253b;
     border: 1px solid var(--acc);
     color: var(--txt);
     padding: 10px 18px;
@@ -644,7 +771,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(4, 9, 6, 0.75);
+    background: rgba(5, 8, 15, 0.78);
     backdrop-filter: blur(5px);
     display: none;
     align-items: flex-end;
@@ -654,7 +781,7 @@
   .sheet {
     width: 100%;
     max-width: 580px;
-    background: #0b1a11;
+    background: #131b2b;
     border: 1px solid var(--card-border);
     border-bottom: none;
     border-radius: 24px 24px 0 0;
@@ -686,7 +813,7 @@
   }
   .field-input, .field-select {
     width: 100%;
-    background: #07150d;
+    background: #0d131f;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 14px;
@@ -755,7 +882,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: #08170f;
+    background: #0d131f;
     border: 1px solid var(--card-border-subtle);
     border-radius: 10px;
     padding: 10px 12px;
@@ -766,7 +893,7 @@
   .footer-lead-bar {
     margin-top: 26px;
     padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(17, 36, 26, 0.95), rgba(13, 30, 21, 0.95));
+    background: linear-gradient(135deg, rgba(22, 30, 46, 0.96), rgba(15, 23, 42, 0.96));
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -788,8 +915,8 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: rgba(82, 199, 136, 0.12);
-    border: 1px solid rgba(82, 199, 136, 0.25);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
@@ -821,7 +948,7 @@
     margin: 0 auto;
     padding: 10px 18px;
     background: linear-gradient(135deg, var(--acc), var(--acc-dark));
-    color: #061109 !important;
+    color: var(--btn-txt) !important;
     font-size: 13.5px;
     font-weight: 700;
     border-radius: 10px;
@@ -847,7 +974,7 @@
     position: fixed;
     inset: 0;
     z-index: 85;
-    background: rgba(4, 9, 6, 0.65);
+    background: rgba(5, 8, 15, 0.72);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -1028,8 +1155,8 @@ if (WTA) {
   try {
     WTA.ready();
     WTA.expand();
-    if (WTA.setHeaderColor) WTA.setHeaderColor('#09130e');
-    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#09130e');
+    if (WTA.setHeaderColor) WTA.setHeaderColor('#0b0f17');
+    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#0b0f17');
   } catch (e) {}
 }
 
@@ -1953,7 +2080,7 @@ function renderHome() {
   if (state.active) {
     const prog = state.programs.find(p => p.id === state.active.programId) || { name: 'Тренировка' };
     html += `
-      <div class="card" style="border-color: rgba(136, 194, 162, 0.35); background: #13251c;">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(160deg, #16243b 0%, var(--card) 100%);">
         <div style="font-size:11px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px">
           Сессия не завершена
         </div>
@@ -1970,7 +2097,7 @@ function renderHome() {
     `;
   } else {
     html += `
-      <div class="card" style="border-color: rgba(136, 194, 162, 0.18); background: #12221a;">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.22); background: var(--card);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
           <span style="font-size:11.5px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px">
             Сегодня · ${DAY_NAMES[todayCode] || 'Тренировка'}
@@ -2163,7 +2290,7 @@ function renderCoachView() {
   html += `</div>`;
 
   html += `
-    <div class="card coach" style="margin-top:16px; border-color:#255437; background:linear-gradient(160deg, #112f1f 0%, #0c1b12 100%)">
+    <div class="card coach" style="margin-top:16px; border-color:rgba(129, 140, 248, 0.3); background:linear-gradient(160deg, #182236 0%, #0f1624 100%)">
       <div class="card-header">
         <div class="card-title">🤖 Synchromatica AI | Автоматизация бизнеса</div>
         <span class="badge blue">@synchromatica</span>
@@ -2214,18 +2341,18 @@ function renderWorkoutView() {
     html += `
       <div class="exblk" id="exblk_${ex.id}">
         <div class="exblk-hd">
-          <div>
-            <div class="ex-name" style="display:flex; align-items:center; gap:6px">
-              <span style="font-size:12.5px; color:var(--acc-light); font-weight:700">#${exIdx + 1}</span>
+          <div style="flex:1; min-width:0">
+            <div class="ex-name" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap">
+              <span style="font-size:13.5px; color:var(--acc-light); font-weight:800">#${exIdx + 1}</span>
               <span style="cursor:pointer" onclick="openRenameActiveExerciseModal('${ex.id}')" title="Нажмите, чтобы переименовать">${esc(ex.name)}</span>
-              <button class="iconbtn sm" style="width:24px; height:24px; font-size:10px; opacity:0.75; padding:0" onclick="openRenameActiveExerciseModal('${ex.id}')" title="Переименовать упражнение">✎</button>
+              <button class="iconbtn sm" style="width:30px; height:30px; font-size:12px; opacity:0.8; padding:0" onclick="openRenameActiveExerciseModal('${ex.id}')" title="Переименовать упражнение">✎</button>
             </div>
             <div class="ex-sub">Выполнено: <b>${sets.filter(s => s.done).length}</b> из ${sets.length} подходов</div>
           </div>
-          <div style="display:flex; align-items:center; gap:4px">
-            <button class="iconbtn sm" style="width:28px; height:28px; font-size:11px" onclick="moveActiveExercise('${ex.id}', -1)" ${exIdx === 0 ? 'disabled style="opacity:0.25"' : ''} title="Поднять выше">▲</button>
-            <button class="iconbtn sm" style="width:28px; height:28px; font-size:11px" onclick="moveActiveExercise('${ex.id}', 1)" ${exIdx === cur.exercises.length - 1 ? 'disabled style="opacity:0.25"' : ''} title="Опустить ниже">▼</button>
-            <button class="iconbtn sm warn" style="width:28px; height:28px; font-size:12px" onclick="removeExerciseFromSession('${ex.id}')" title="Убрать из этой тренировки">✕</button>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0">
+            <button class="iconbtn sm" style="width:36px; height:36px; font-size:13px" onclick="moveActiveExercise('${ex.id}', -1)" ${exIdx === 0 ? 'disabled style="opacity:0.25; width:36px; height:36px"' : ''} title="Поднять выше">▲</button>
+            <button class="iconbtn sm" style="width:36px; height:36px; font-size:13px" onclick="moveActiveExercise('${ex.id}', 1)" ${exIdx === cur.exercises.length - 1 ? 'disabled style="opacity:0.25; width:36px; height:36px"' : ''} title="Опустить ниже">▼</button>
+            <button class="iconbtn sm warn" style="width:36px; height:36px; font-size:14px" onclick="removeExerciseFromSession('${ex.id}')" title="Убрать из этой тренировки">✕</button>
           </div>
         </div>
     `;
@@ -2240,22 +2367,24 @@ function renderWorkoutView() {
       `;
     }
 
-    // Set rows
+    // Set rows (Ergonomic Tap-to-Select instead of tiny manual inputs)
     html += `<div class="sets-list">`;
     sets.forEach((s, idx) => {
+      const hasW = s.w !== '' && s.w !== null && s.w !== undefined && Number(s.w) > 0;
+      const hasR = s.r !== '' && s.r !== null && s.r !== undefined && Number(s.r) > 0;
       html += `
         <div class="setrow">
           <div class="set-idx">${idx + 1}</div>
-          <input type="number" step="0.5" class="inp" placeholder="вес, кг" value="${s.w || ''}"
-                 oninput="updateSetData('${ex.id}', ${idx}, 'w', this.value)"
-                 onchange="onSetFieldChange()">
-          <input type="number" step="1" class="inp" placeholder="повт" value="${s.r || ''}"
-                 oninput="updateSetData('${ex.id}', ${idx}, 'r', this.value)"
-                 onchange="onSetFieldChange()">
+          <button type="button" class="pick-btn ${hasW ? 'filled' : ''}" onclick="openSetValuePicker('${ex.id}', ${idx}, 'w')">
+            ${hasW ? `<span class="pick-val">${s.w}</span><span class="pick-unit">кг</span>` : `<span class="pick-ph">вес</span>`}
+          </button>
+          <button type="button" class="pick-btn ${hasR ? 'filled' : ''}" onclick="openSetValuePicker('${ex.id}', ${idx}, 'r')">
+            ${hasR ? `<span class="pick-val">${s.r}</span><span class="pick-unit">пов</span>` : `<span class="pick-ph">повт</span>`}
+          </button>
           <button class="check-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone('${ex.id}', ${idx})">
             ${s.done ? '✓ Готово' : 'Сделать'}
           </button>
-          <button class="iconbtn sm" onclick="deleteSet('${ex.id}', ${idx})">–</button>
+          <button class="iconbtn sm" onclick="deleteSet('${ex.id}', ${idx})" title="Удалить подход">–</button>
         </div>
       `;
     });
@@ -2273,9 +2402,24 @@ function renderWorkoutView() {
     `;
   });
 
+  // Pin Changes Banner if workout structure differs from template
+  const baseProgForBanner = state.programs.find(p => p.id === cur.programId);
+  const workoutDiff = detectProgramDiff(cur, baseProgForBanner);
+  if (baseProgForBanner && workoutDiff.hasChanges && !cur.changesPinned) {
+    html += `
+      <div class="pin-banner">
+        <div style="flex:1; min-width:0">
+          <div style="font-size:14px; font-weight:700; color:var(--txt)">📌 Состав тренировки изменён</div>
+          <div style="font-size:12px; color:var(--txt-muted); margin-top:2px">${esc(workoutDiff.summary.join(' · '))}</div>
+        </div>
+        <button class="btn sm" style="width:auto; min-height:40px; padding:8px 14px; flex-shrink:0" onclick="pinActiveChangesNow()">Закрепить</button>
+      </div>
+    `;
+  }
+
   // Action buttons
   html += `
-    <div style="margin-top:24px; margin-bottom:28px; display:flex; flex-direction:column; gap:12px; padding-bottom: calc(env(safe-area-inset-bottom) + 30px)">
+    <div style="margin-top:20px; margin-bottom:28px; display:flex; flex-direction:column; gap:12px; padding-bottom: calc(env(safe-area-inset-bottom) + 30px)">
       <button class="btn ghost sm" onclick="openAddExerciseToSessionModal()">+ Добавить упражнение в тренировку</button>
       <button class="btn" onclick="finishCurrentWorkout()">Завершить и сохранить тренировку</button>
       <button class="btn warn sm" onclick="cancelCurrentWorkout()">Отменить тренировку без сохранения</button>
@@ -2401,6 +2545,12 @@ function startWorkoutSession(programId) {
     state.active.entries[ex.id] = initialSets.length ? initialSets : [{ w: '', r: 10, done: false }];
   });
 
+  state.active.initialSetCounts = {};
+  state.active.exercises.forEach(ex => {
+    state.active.initialSetCounts[ex.id] = (state.active.entries[ex.id] || []).length;
+  });
+  state.active.changesPinned = false;
+
   saveActiveWorkout();
   Haptic.ok();
   setView('workout');
@@ -2441,6 +2591,255 @@ function cloneLastSessionSets(exId) {
 }
 
 function resumeActiveWorkout() { setView('workout'); }
+
+/* ---------- Thumb Picker for Weight & Reps (Zero-Keyboard Ergonomic Input) ---------- */
+let pickerCtx = null;
+
+function buildWeightPresets(currentVal, advice, history) {
+  const set = new Set();
+  const cur = Number(currentVal) || 0;
+
+  if (advice && advice.suggestedWeight) set.add(Number(advice.suggestedWeight));
+  if (history && history.length && history[0].topSet && history[0].topSet.w) {
+    set.add(Number(history[0].topSet.w));
+  }
+
+  if (cur > 0) {
+    [-10, -5, -2.5, 0, 2.5, 5, 7.5, 10].forEach(d => {
+      const v = Math.round((cur + d) * 4) / 4;
+      if (v > 0) set.add(v);
+    });
+  } else {
+    [10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100].forEach(v => set.add(v));
+  }
+  return Array.from(set).sort((a, b) => a - b).slice(0, 8);
+}
+
+function openSetValuePicker(exId, setIdx, field) {
+  if (!state.active || !state.active.entries[exId]) return;
+  const ex = state.active.exercises.find(e => e.id === exId);
+  const s = state.active.entries[exId][setIdx];
+  if (!ex || !s) return;
+
+  const advice = getExerciseProgressionAdvice(exId, state.active.startedAt);
+  const history = getExerciseHistory(exId, state.active.startedAt);
+
+  let initialVal = Number(s[field]);
+  if (!initialVal || isNaN(initialVal)) {
+    if (field === 'w') {
+      initialVal = (advice && advice.suggestedWeight) || (history[0]?.topSet?.w) || 20;
+    } else {
+      initialVal = (ex.targetReps) || (history[0]?.topSet?.r) || 10;
+    }
+  }
+
+  pickerCtx = {
+    exId,
+    setIdx,
+    field,
+    value: initialVal,
+    exName: ex.name,
+    advice,
+    history,
+    manualMode: false
+  };
+
+  renderSetPickerSheet();
+  modal.classList.add('show');
+  updateTelegramBackButton();
+  Haptic.tick();
+}
+
+function renderSetPickerSheet() {
+  if (!pickerCtx) return;
+  const { exId, setIdx, field, value, exName, advice, history, manualMode } = pickerCtx;
+  const isW = field === 'w';
+  const mainStep = isW ? 2.5 : 1;
+  const unit = isW ? 'кг' : 'повт.';
+  const steps = isW ? [-10, -5, -1, 1, 5, 10] : [-3, -2, -1, 1, 2, 3];
+  const presets = isW
+    ? buildWeightPresets(value, advice, history)
+    : [5, 6, 8, 9, 10, 12, 15, 20];
+
+  sheet.innerHTML = `
+    <div class="sheet-title">
+      <div>
+        <div style="font-size:12px; color:var(--acc-light); font-weight:700; text-transform:uppercase; letter-spacing:0.4px">Подход #${setIdx + 1} · ${isW ? 'Выбор веса' : 'Повторения'}</div>
+        <div style="font-size:17px; font-weight:800; color:var(--txt); margin-top:2px">${esc(exName)}</div>
+      </div>
+      <button class="iconbtn sm" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="picker-hero">
+      <button type="button" class="picker-step-main" onclick="adjustPickerValue(${-mainStep})">−${mainStep}</button>
+      <div class="picker-display">
+        <div class="picker-display-val">${value}</div>
+        <div class="picker-display-unit">${unit}</div>
+      </div>
+      <button type="button" class="picker-step-main" onclick="adjustPickerValue(${mainStep})">+${mainStep}</button>
+    </div>
+
+    <div class="picker-steps-row" style="grid-template-columns: repeat(6, 1fr)">
+      ${steps.map(d => `
+        <button type="button" class="picker-step-sm" onclick="adjustPickerValue(${d})">${d > 0 ? '+' + d : d}</button>
+      `).join('')}
+    </div>
+
+    <div style="font-size:12px; font-weight:700; color:var(--txt-muted); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:8px">
+      ${isW ? 'Быстрый выбор веса' : 'Популярные повторения'}
+    </div>
+    <div class="picker-grid">
+      ${presets.map(p => `
+        <button type="button" class="picker-preset ${Number(value) === Number(p) ? 'active' : ''}" onclick="setPickerValue(${p})">${p}${isW ? '' : '×'}</button>
+      `).join('')}
+    </div>
+
+    ${manualMode ? `
+      <div style="display:flex; gap:8px; margin-bottom:14px">
+        <input type="number" step="${isW ? '0.5' : '1'}" id="pickerManualInput" class="field-input" style="font-size:18px; font-weight:700; text-align:center" value="${value}"
+               oninput="pickerCtx.value = parseFloat(this.value) || 0"
+               onkeydown="if(event.key==='Enter') confirmPickerValue(false)">
+      </div>
+    ` : `
+      <div style="text-align:center; margin-bottom:14px">
+        <button type="button" class="legal-footer-link" style="font-size:12.5px; opacity:0.85" onclick="enablePickerManualInput()">⌨️ Ввести точное значение вручную</button>
+      </div>
+    `}
+
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <button type="button" class="btn" onclick="confirmPickerValue(false)">Готово ✓</button>
+      <button type="button" class="btn ghost sm" onclick="confirmPickerValue(true)">Применить ко всем подходам ниже ↓</button>
+    </div>
+  `;
+}
+
+function adjustPickerValue(delta) {
+  if (!pickerCtx) return;
+  const isW = pickerCtx.field === 'w';
+  let next = (Number(pickerCtx.value) || 0) + delta;
+  next = isW ? Math.max(0, Math.round(next * 100) / 100) : Math.max(1, Math.round(next));
+  pickerCtx.value = next;
+  Haptic.tick();
+  renderSetPickerSheet();
+}
+
+function setPickerValue(val) {
+  if (!pickerCtx) return;
+  pickerCtx.value = Number(val);
+  Haptic.tick();
+  renderSetPickerSheet();
+}
+
+function enablePickerManualInput() {
+  if (!pickerCtx) return;
+  pickerCtx.manualMode = true;
+  renderSetPickerSheet();
+  setTimeout(() => {
+    const inp = document.getElementById('pickerManualInput');
+    if (inp) { inp.focus(); inp.select(); }
+  }, 50);
+}
+
+function confirmPickerValue(applyBelow) {
+  if (!pickerCtx || !state.active || !state.active.entries[pickerCtx.exId]) {
+    closeModal();
+    return;
+  }
+  const { exId, setIdx, field, value } = pickerCtx;
+  const sets = state.active.entries[exId];
+  const finalVal = value > 0 ? value : '';
+
+  if (sets[setIdx]) {
+    sets[setIdx][field] = finalVal;
+  }
+  if (applyBelow) {
+    for (let i = setIdx; i < sets.length; i++) {
+      if (!sets[i].done || i === setIdx) {
+        sets[i][field] = finalVal;
+      }
+    }
+  }
+
+  saveActiveWorkout();
+  closeModal();
+  Haptic.ok();
+  renderWorkoutView();
+}
+
+/* ---------- Pin Modified Workout Changes to Base Program ---------- */
+function detectProgramDiff(cur, prog) {
+  if (!cur || !prog) return { hasChanges: false, summary: [] };
+  const summary = [];
+  const curIds = (cur.exercises || []).map(e => e.id);
+  const progIds = (prog.exercises || []).map(e => e.id);
+
+  const added = curIds.filter(id => !progIds.includes(id));
+  const removed = progIds.filter(id => !curIds.includes(id));
+
+  if (added.length) summary.push('+' + added.length + ' упр.');
+  if (removed.length) summary.push('−' + removed.length + ' упр.');
+
+  const commonCur = curIds.filter(id => progIds.includes(id));
+  const commonProg = progIds.filter(id => curIds.includes(id));
+  if (commonCur.join('|') !== commonProg.join('|')) {
+    summary.push('изменён порядок');
+  }
+
+  let setsDiffCount = 0;
+  (cur.exercises || []).forEach(ex => {
+    const pEx = prog.exercises.find(pe => pe.id === ex.id);
+    if (!pEx) return;
+    const curLen = (cur.entries[ex.id] || []).length;
+    const initLen = (cur.initialSetCounts && cur.initialSetCounts[ex.id] !== undefined)
+      ? cur.initialSetCounts[ex.id]
+      : (Number(pEx.targetSets) || 3);
+    if (curLen !== initLen && curLen > 0) {
+      setsDiffCount++;
+    }
+  });
+  if (setsDiffCount > 0) {
+    summary.push('подходы (' + setsDiffCount + ' упр.)');
+  }
+
+  return { hasChanges: summary.length > 0, summary };
+}
+
+function commitWorkoutChangesToProgram(cur, prog) {
+  if (!cur || !prog) return;
+  prog.exercises = (cur.exercises || []).map(ex => {
+    const orig = prog.exercises.find(pe => pe.id === ex.id) || {};
+    const sets = cur.entries[ex.id] || [];
+    const targetSets = sets.length > 0 ? sets.length : (Number(orig.targetSets) || Number(ex.targetSets) || 3);
+    const firstValidRep = sets.find(s => Number(s.r) > 0);
+    const targetReps = firstValidRep ? Number(firstValidRep.r) : (Number(orig.targetReps) || Number(ex.targetReps) || 10);
+    return {
+      id: ex.id,
+      name: ex.name,
+      targetSets,
+      targetReps,
+      type: orig.type || ex.type || 'upper'
+    };
+  });
+  cur.initialSetCounts = {};
+  cur.exercises.forEach(ex => {
+    cur.initialSetCounts[ex.id] = (cur.entries[ex.id] || []).length;
+  });
+  cur.changesPinned = true;
+  savePrograms();
+  saveActiveWorkout();
+}
+
+function pinActiveChangesNow() {
+  if (!state.active) return;
+  const prog = state.programs.find(p => p.id === state.active.programId);
+  if (!prog) return;
+  commitWorkoutChangesToProgram(state.active, prog);
+  Haptic.ok();
+  toast('📌 Изменения закреплены в расписании!');
+  renderWorkoutView();
+}
+
+let pendingFinishPayload = null;
 
 async function finishCurrentWorkout() {
   if (!state.active) return;
@@ -2484,6 +2883,60 @@ async function finishCurrentWorkout() {
     entries: cleanEntries
   };
 
+  const baseProg = state.programs.find(p => p.id === cur.programId);
+  const diff = detectProgramDiff(cur, baseProg);
+
+  if (baseProg && diff.hasChanges && !cur.changesPinned) {
+    pendingFinishPayload = { finishedWorkout, totalKg, baseProg };
+    openPinProgramOnFinishModal(baseProg, diff);
+    return;
+  }
+
+  await finalizeWorkoutSave(finishedWorkout, totalKg);
+}
+
+function openPinProgramOnFinishModal(prog, diff) {
+  sheet.innerHTML = `
+    <div class="sheet-title">
+      <span>📌 Закрепить тренировку?</span>
+      <button class="iconbtn sm" onclick="closeModal()">✕</button>
+    </div>
+    <p class="card-desc" style="font-size:14px; margin-bottom:12px">
+      Ты внёс изменения в тренировку <b>«${esc(prog.name)}»</b>:
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px">
+      ${diff.summary.map(item => `<span class="badge today">${esc(item)}</span>`).join('')}
+    </div>
+    <p class="card-desc" style="font-size:13.5px; margin-bottom:18px">
+      Сделать этот обновлённый состав постоянным шаблоном для дня <b>«${esc(DAY_NAMES[prog.dayCode] || prog.dayName)}»</b>?
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <button class="btn" onclick="resolvePinFinish(true)">📌 Да, закрепить и сохранить</button>
+      <button class="btn ghost" onclick="resolvePinFinish(false)">Нет, только на сегодня</button>
+      <button type="button" class="legal-footer-link" style="font-size:13px; margin-top:4px" onclick="closeModal()">Вернуться к тренировке</button>
+    </div>
+  `;
+  modal.classList.add('show');
+  updateTelegramBackButton();
+  Haptic.tick();
+}
+
+async function resolvePinFinish(shouldPin) {
+  if (!pendingFinishPayload) {
+    closeModal();
+    return;
+  }
+  const { finishedWorkout, totalKg, baseProg } = pendingFinishPayload;
+  pendingFinishPayload = null;
+
+  if (shouldPin && state.active && baseProg) {
+    commitWorkoutChangesToProgram(state.active, baseProg);
+  }
+  closeModal();
+  await finalizeWorkoutSave(finishedWorkout, totalKg, shouldPin);
+}
+
+async function finalizeWorkoutSave(finishedWorkout, totalKg, wasPinned = false) {
   clearRestTimer();
   await saveCompletedWorkout(finishedWorkout);
   state.active = null;
@@ -2491,7 +2944,7 @@ async function finishCurrentWorkout() {
   await saveActiveWorkout();
 
   Haptic.ok();
-  toast('Тренировка сохранена! Тоннаж: ' + fmtNum(totalKg));
+  toast((wasPinned ? '📌 План обновлён! ' : '') + 'Тренировка сохранена! Тоннаж: ' + fmtNum(totalKg));
   setView('history');
 }
 
@@ -2573,11 +3026,17 @@ function openAddExerciseToSessionModal() {
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px">
       <div>
         <label class="field-label">Подходов сразу</label>
-        <input type="number" id="customExSetsInput" class="field-input" min="1" max="10" value="3" onkeydown="if(event.key==='Enter') confirmAddExerciseToSession()">
+        <input type="hidden" id="customExSetsInput" value="3">
+        <div style="display:flex; gap:6px; flex-wrap:wrap" id="customExSetsChips">
+          ${[2, 3, 4, 5].map(n => `<button type="button" class="chip ${n === 3 ? 'active' : ''}" onclick="selectQuickModalChip('customExSetsInput', 'customExSetsChips', ${n}, this)">${n}</button>`).join('')}
+        </div>
       </div>
       <div>
         <label class="field-label">Целевые повт.</label>
-        <input type="number" id="customExRepsInput" class="field-input" min="1" max="50" value="10" onkeydown="if(event.key==='Enter') confirmAddExerciseToSession()">
+        <input type="hidden" id="customExRepsInput" value="10">
+        <div style="display:flex; gap:6px; flex-wrap:wrap" id="customExRepsChips">
+          ${[6, 8, 10, 12, 15].map(n => `<button type="button" class="chip ${n === 10 ? 'active' : ''}" onclick="selectQuickModalChip('customExRepsInput', 'customExRepsChips', ${n}, this)">${n}</button>`).join('')}
+        </div>
       </div>
     </div>
     <button class="btn" onclick="confirmAddExerciseToSession()">Создать и добавить в тренировку</button>
@@ -2660,6 +3119,17 @@ function saveActiveExerciseName(exId) {
   Haptic.ok();
   toast('Название упражнения сохранено');
   renderWorkoutView();
+}
+
+function selectQuickModalChip(inputId, groupId, val, btnEl) {
+  const inp = document.getElementById(inputId);
+  if (inp) inp.value = String(val);
+  const group = document.getElementById(groupId);
+  if (group) {
+    group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  }
+  if (btnEl) btnEl.classList.add('active');
+  Haptic.tick();
 }
 
 function confirmAddExerciseToSession() {
@@ -3363,20 +3833,20 @@ function renderSvgChart(data) {
     <svg class="chart-svg" viewBox="0 0 ${w} ${h}">
       <defs>
         <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#88c2a2" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#88c2a2" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
-      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#1b3d2b" stroke-width="1"/>
-      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#153323" stroke-dasharray="3,3" stroke-width="1"/>
-      <path d="${pathD}" fill="none" stroke="#88c2a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#1e293b" stroke-width="1"/>
+      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#1e293b" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   `;
 
   points.forEach(p => {
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f0f7f3" stroke="#88c2a2" stroke-width="2.5"/>
-      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#82a893" font-size="11" font-weight="700">${p.val}</text>
-      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#4e735f" font-size="9.5">${p.date}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">${p.val}</text>
+      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#64748b" font-size="9.5">${p.date}</text>
     `;
   });
 
