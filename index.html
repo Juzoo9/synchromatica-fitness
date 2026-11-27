@@ -17,31 +17,32 @@
 <title>Synchromatica Fitness — Трекер и Аналитика</title>
 <style>
   :root {
-    /* Backgrounds: Matte Neutral Charcoal (Like popular fitness trackers: Strong / Hevy / Whoop) */
-    --bg: #101114;
-    --bg-surface: #17181c;
-    --card: #1c1e24;
-    --card-hover: #24272f;
-    --card-border: rgba(255, 255, 255, 0.085);
-    --card-border-subtle: rgba(255, 255, 255, 0.045);
+    /* Sanzo Wada — A Dictionary of Color Combinations (Haishoku Soukan, Combination #190 + companions)
+       #111314 Black · #ebd3a2 Ivory Buff · #d96629 English Red · #a1a39a Warm Gray · #ab544d Ochre Red · #b5b1d8 Grayish Lavender */
+    --bg: #111314;
+    --bg-surface: #17191b;
+    --card: #1d2023;
+    --card-hover: #25282c;
+    --card-border: rgba(235, 211, 162, 0.13);
+    --card-border-subtle: rgba(235, 211, 162, 0.06);
 
-    /* Typography: Soft Crisp Neutral Zinc */
-    --txt: #f4f4f5;
-    --txt-muted: #a1a1aa;
-    --txt-dim: #71717a;
+    /* Typography: Warm Washi & Sanzo Wada Warm Gray (#a1a39a) */
+    --txt: #f3efe6;
+    --txt-muted: #a1a39a;
+    --txt-dim: #757770;
 
-    /* Accents: Warm Matte Terracotta & Sand (Eye-pleasing, zero neon) */
-    --acc: #df7a58;
-    --acc-light: #eca086;
-    --acc-dark: #b85c3d;
-    --acc-glow: rgba(223, 122, 88, 0.14);
-    --btn-txt: #180b07;
+    /* Primary Accent: Ivory Buff (#ebd3a2) & English Red (#d96629) — Calm, zero neon */
+    --acc: #ebd3a2;
+    --acc-light: #f3e2be;
+    --acc-dark: #c9ae79;
+    --acc-glow: rgba(235, 211, 162, 0.14);
+    --btn-txt: #111314;
 
-    /* Status accents (harmonious, muted) */
-    --warn: #e3a857;
-    --danger: #e06c75;
-    --blue: #d8b480;
-    --purple: #b39ddb;
+    /* Semantic Swatches from Sanzo Wada */
+    --warn: #d96629;      /* English Red */
+    --danger: #d47870;    /* Muted Ochre Red (#ab544d lightened for dark BG legibility) */
+    --blue: #c27544;      /* Cinnamon Rufous */
+    --purple: #b5b1d8;    /* Grayish Lavender-A */
 
     /* Sizing & Touch Targets (Hick's & Fitts's Laws) */
     --radius: 20px;
@@ -62,7 +63,7 @@
   }
 
   body {
-    background: radial-gradient(900px 420px at 50% -5%, #1d1b1d 0%, var(--bg) 60%);
+    background: radial-gradient(900px 420px at 50% -5%, #211f1b 0%, var(--bg) 60%);
     display: flex;
     flex-direction: column;
   }
@@ -210,7 +211,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border-subtle);
     border-radius: 12px;
     padding: 4px;
@@ -231,7 +232,7 @@
   }
   .desktop-nav-btn:hover {
     color: var(--txt);
-    background: rgba(223, 122, 88, 0.12);
+    background: rgba(235, 211, 162, 0.12);
   }
   .desktop-nav-btn.active {
     background: var(--acc);
@@ -270,15 +271,15 @@
     transition: border-color 0.2s ease;
   }
   .card:hover {
-    border-color: rgba(223, 122, 88, 0.28);
+    border-color: rgba(235, 211, 162, 0.3);
   }
   .card.highlight {
-    border-color: rgba(223, 122, 88, 0.26);
-    background: linear-gradient(160deg, #252021 0%, var(--card) 100%);
+    border-color: rgba(235, 211, 162, 0.28);
+    background: linear-gradient(160deg, #26241f 0%, var(--card) 100%);
   }
   .card.coach {
-    border-color: rgba(227, 168, 87, 0.24);
-    background: linear-gradient(165deg, #221f1c 0%, #17181c 100%);
+    border-color: rgba(217, 102, 41, 0.28);
+    background: linear-gradient(165deg, #241e1a 0%, var(--bg-surface) 100%);
   }
   .card-header {
     display: flex;
@@ -315,9 +316,9 @@
     color: var(--txt-muted);
   }
   .badge.today { background: var(--acc-glow); color: var(--acc-light); border: 1px solid var(--acc-dark); }
-  .badge.blue { background: rgba(216, 180, 128, 0.13); color: var(--blue); border: 1px solid rgba(216, 180, 128, 0.28); }
-  .badge.overload { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-  .badge.plateau { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+  .badge.blue { background: rgba(194, 117, 68, 0.14); color: #e29b6f; border: 1px solid rgba(194, 117, 68, 0.3); }
+  .badge.overload { background: rgba(217, 102, 41, 0.16); color: #f08e59; border: 1px solid rgba(217, 102, 41, 0.38); }
+  .badge.plateau { background: rgba(181, 177, 216, 0.14); color: var(--purple); border: 1px solid rgba(181, 177, 216, 0.35); }
 
   /* Buttons (Larger, easy-to-hit gym sizing) */
   .btn {
@@ -356,12 +357,12 @@
     border-radius: 12px;
   }
   .btn.warn {
-    background: rgba(239, 68, 68, 0.12);
+    background: rgba(171, 84, 77, 0.15);
     color: var(--danger);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    border: 1px solid rgba(171, 84, 77, 0.35);
   }
   .btn.warn:hover {
-    background: rgba(239, 68, 68, 0.22);
+    background: rgba(171, 84, 77, 0.26);
     box-shadow: none;
   }
 
@@ -388,7 +389,7 @@
   .day-card.active-today {
     border-color: var(--acc);
     box-shadow: none;
-    background: linear-gradient(145deg, #252020 0%, var(--card) 100%);
+    background: linear-gradient(145deg, #27241e 0%, var(--card) 100%);
   }
   .day-left {
     display: flex;
@@ -433,12 +434,12 @@
 
   /* Coach Progressive Overload Box */
   .coach-tip-box {
-    background: rgba(223, 122, 88, 0.08);
-    border: 1px solid rgba(223, 122, 88, 0.22);
+    background: rgba(235, 211, 162, 0.08);
+    border: 1px solid rgba(235, 211, 162, 0.22);
     border-radius: 12px;
     padding: 11px 13px;
     font-size: 13px;
-    color: #f3d2c6;
+    color: #ebd3a2;
     margin-bottom: 12px;
     display: flex;
     align-items: flex-start;
@@ -446,14 +447,14 @@
     line-height: 1.45;
   }
   .coach-tip-box.upgrade {
-    background: #241d12;
-    border-color: rgba(227, 168, 87, 0.35);
-    color: #fde68a;
+    background: rgba(217, 102, 41, 0.1);
+    border-color: rgba(217, 102, 41, 0.34);
+    color: #f4b28d;
   }
   .coach-tip-box.plateau {
-    background: #181124;
-    border-color: #3b2359;
-    color: #dab8fc;
+    background: rgba(181, 177, 216, 0.09);
+    border-color: rgba(181, 177, 216, 0.3);
+    color: #d6d3eb;
   }
   .coach-tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
 
@@ -471,7 +472,7 @@
     text-align: center;
   }
   .inp {
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 10px;
@@ -483,13 +484,13 @@
     min-height: 48px;
     -moz-appearance: textfield;
   }
-  .inp:focus { outline: none; border-color: var(--acc); background: #22242c; }
+  .inp:focus { outline: none; border-color: var(--acc); background: #24272b; }
   .inp::-webkit-outer-spin-button, .inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
   /* Large Ergonomic Tap-to-Select Set Cells */
   .pick-btn {
     height: 48px;
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 4px 6px;
@@ -502,7 +503,7 @@
     width: 100%;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   }
-  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #22242c; }
+  .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: #24272b; }
   .pick-btn.filled { border-color: rgba(255, 255, 255, 0.16); }
   .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; }
   .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); }
@@ -514,7 +515,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 12px;
@@ -580,7 +581,7 @@
     height: 46px;
     border-radius: 12px;
     border: 1px solid var(--card-border);
-    background: #141519;
+    background: #141618;
     color: var(--txt-muted);
     font-size: 15px;
     font-weight: 700;
@@ -600,8 +601,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(223, 122, 88, 0.09);
-    border: 1px solid rgba(223, 122, 88, 0.28);
+    background: rgba(235, 211, 162, 0.09);
+    border: 1px solid rgba(235, 211, 162, 0.28);
     border-radius: 14px;
     padding: 13px 15px;
     margin-top: 14px;
@@ -653,7 +654,7 @@
     z-index: 45;
     max-width: 520px;
     margin: 0 auto;
-    background: rgba(26, 27, 32, 0.96);
+    background: rgba(23, 25, 27, 0.96);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
@@ -668,7 +669,7 @@
   #rest-bar.show { transform: translateY(0); }
   .rest-track {
     height: 5px;
-    background: #111216;
+    background: #111314;
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 8px;
@@ -720,7 +721,7 @@
     z-index: 40;
     max-width: 540px;
     margin: 0 auto;
-    background: rgba(16, 17, 20, 0.96);
+    background: rgba(17, 19, 20, 0.96);
     border-top: 1px solid var(--card-border-subtle);
     backdrop-filter: blur(14px);
     padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
@@ -752,7 +753,7 @@
     left: 50%;
     top: calc(env(safe-area-inset-top) + 16px);
     transform: translateX(-50%) translateY(-150%);
-    background: #272222;
+    background: #24221d;
     border: 1px solid var(--acc);
     color: var(--txt);
     padding: 10px 18px;
@@ -783,7 +784,7 @@
   .sheet {
     width: 100%;
     max-width: 580px;
-    background: #191a20;
+    background: #1b1d20;
     border: 1px solid var(--card-border);
     border-bottom: none;
     border-radius: 24px 24px 0 0;
@@ -815,7 +816,7 @@
   }
   .field-input, .field-select {
     width: 100%;
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 12px 14px;
@@ -884,7 +885,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: #141519;
+    background: #141618;
     border: 1px solid var(--card-border-subtle);
     border-radius: 10px;
     padding: 10px 12px;
@@ -895,7 +896,7 @@
   .footer-lead-bar {
     margin-top: 26px;
     padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(28, 30, 36, 0.96), rgba(22, 23, 27, 0.96));
+    background: linear-gradient(135deg, rgba(29, 32, 35, 0.96), rgba(23, 25, 27, 0.96));
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -917,8 +918,8 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: rgba(223, 122, 88, 0.12);
-    border: 1px solid rgba(223, 122, 88, 0.25);
+    background: rgba(235, 211, 162, 0.12);
+    border: 1px solid rgba(235, 211, 162, 0.26);
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
@@ -1157,8 +1158,8 @@ if (WTA) {
   try {
     WTA.ready();
     WTA.expand();
-    if (WTA.setHeaderColor) WTA.setHeaderColor('#101114');
-    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#101114');
+    if (WTA.setHeaderColor) WTA.setHeaderColor('#111314');
+    if (WTA.setBackgroundColor) WTA.setBackgroundColor('#111314');
   } catch (e) {}
 }
 
@@ -1974,7 +1975,7 @@ function renderFooterLeadBar() {
         <span>Связаться с разработчиком</span>
         <span style="font-size:15px">→</span>
       </a>
-      <div class="footer-lead-sub">Zero-backend · Клиентское AES-256 шифрование · Telegram CloudStorage</div>
+      <div class="footer-lead-sub">Zero-backend · AES-256 · Палитра Сандзо Вада (№190)</div>
       <div style="text-align:center; margin-top:10px">
         <button type="button" class="legal-footer-link" onclick="openLegalPolicySheet()">Политика конфиденциальности (152-ФЗ)</button>
       </div>
@@ -2082,7 +2083,7 @@ function renderHome() {
   if (state.active) {
     const prog = state.programs.find(p => p.id === state.active.programId) || { name: 'Тренировка' };
     html += `
-      <div class="card" style="border-color: rgba(223, 122, 88, 0.35); background: linear-gradient(160deg, #262020 0%, var(--card) 100%);">
+      <div class="card" style="border-color: rgba(235, 211, 162, 0.35); background: linear-gradient(160deg, #26241f 0%, var(--card) 100%);">
         <div style="font-size:11px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px">
           Сессия не завершена
         </div>
@@ -2099,7 +2100,7 @@ function renderHome() {
     `;
   } else {
     html += `
-      <div class="card" style="border-color: rgba(223, 122, 88, 0.22); background: var(--card);">
+      <div class="card" style="border-color: rgba(235, 211, 162, 0.22); background: var(--card);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
           <span style="font-size:11.5px; font-weight:700; color:var(--acc-light); text-transform:uppercase; letter-spacing:0.8px">
             Сегодня · ${DAY_NAMES[todayCode] || 'Тренировка'}
@@ -2292,7 +2293,7 @@ function renderCoachView() {
   html += `</div>`;
 
   html += `
-    <div class="card coach" style="margin-top:16px; border-color:rgba(216, 180, 128, 0.26); background:linear-gradient(160deg, #24201c 0%, #17181c 100%)">
+    <div class="card coach" style="margin-top:16px; border-color:rgba(217, 102, 41, 0.28); background:linear-gradient(160deg, #241e1a 0%, #17191b 100%)">
       <div class="card-header">
         <div class="card-title">🤖 Synchromatica AI | Автоматизация бизнеса</div>
         <span class="badge blue">@synchromatica</span>
@@ -3835,20 +3836,20 @@ function renderSvgChart(data) {
     <svg class="chart-svg" viewBox="0 0 ${w} ${h}">
       <defs>
         <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#df7a58" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="#df7a58" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#d96629" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#d96629" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
-      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#2a2c34" stroke-width="1"/>
-      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#2a2c34" stroke-dasharray="3,3" stroke-width="1"/>
-      <path d="${pathD}" fill="none" stroke="#df7a58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="${padding}" y1="${h - padding}" x2="${w - padding}" y2="${h - padding}" stroke="#2b2d2f" stroke-width="1"/>
+      <line x1="${padding}" y1="${padding}" x2="${w - padding}" y2="${padding}" stroke="#2b2d2f" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="${pathD}" fill="none" stroke="#d96629" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   `;
 
   points.forEach(p => {
     svg += `
-      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f4f4f5" stroke="#df7a58" stroke-width="2.5"/>
-      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="700">${p.val}</text>
-      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#71717a" font-size="9.5">${p.date}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ebd3a2" stroke="#d96629" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#ebd3a2" font-size="11" font-weight="700">${p.val}</text>
+      <text x="${p.x}" y="${h - 8}" text-anchor="middle" fill="#a1a39a" font-size="9.5">${p.date}</text>
     `;
   });
 
