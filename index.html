@@ -667,7 +667,7 @@
     color: var(--txt);
     cursor: pointer;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
     gap: 3px;
     width: 100%;
@@ -675,8 +675,34 @@
   }
   .pick-btn:active { transform: scale(0.96); border-color: var(--acc); background: var(--input-focus); }
   .pick-btn.filled { border-color: var(--input-filled-border); }
-  .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; }
-  .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); }
+  .pick-val { font-size: 17px; font-weight: 800; color: var(--txt); font-variant-numeric: tabular-nums; line-height: 1; }
+  .pick-unit { font-size: 11px; font-weight: 600; color: var(--txt-muted); line-height: 1; padding-top: 2px; }
+
+  /* Переключатель режима тренировки */
+  .mode-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    margin: 10px 0 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+  }
+  .mode-opt {
+    border: none;
+    background: transparent;
+    color: var(--txt-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .mode-opt.on { background: var(--acc); color: var(--acc-txt, #fff); }
+  .mode-hint { font-size: 11.5px; color: var(--txt-muted); margin: -4px 0 12px; line-height: 1.4; }
   .pick-ph { font-size: 13.5px; font-weight: 600; color: var(--txt-dim); }
 
   /* Thumb Picker Controls */
@@ -1373,6 +1399,29 @@ function cycleTheme() {
   applyTheme(next.id, false);
 }
 
+/* Режим тренировки: техника (по умолчанию) или рекорд */
+let liftMode = 'tech';
+try { liftMode = localStorage.getItem('synchro_lift_mode') || 'tech'; } catch (e) {}
+
+function setLiftMode(mode) {
+  liftMode = mode === 'record' ? 'record' : 'tech';
+  try { localStorage.setItem('synchro_lift_mode', liftMode); } catch (e) {}
+  if (typeof Haptic !== 'undefined') Haptic.tick();
+  if (typeof render === 'function') render();
+}
+
+function liftModeSwitch() {
+  return `
+    <div class="mode-switch" role="group" aria-label="Режим тренировки">
+      <button type="button" class="mode-opt ${liftMode === 'tech' ? 'on' : ''}" onclick="setLiftMode('tech')">Техника</button>
+      <button type="button" class="mode-opt ${liftMode === 'record' ? 'on' : ''}" onclick="setLiftMode('record')">Рекорд</button>
+    </div>
+    <div class="mode-hint">${liftMode === 'tech'
+      ? 'Работаем на качество движения: вес умеренный, повторов больше.'
+      : 'Работаем на силу: вес выше, повторов меньше.'}</div>
+  `;
+}
+
 if (WTA) {
   try {
     WTA.ready();
@@ -1927,6 +1976,24 @@ function getExerciseHistory(exId, beforeTs) {
 // Science-based coach recommendation generator for an exercise
 function getExerciseProgressionAdvice(exId, beforeTs) {
   const history = getExerciseHistory(exId, beforeTs);
+
+  // Режим техники: вес не наращиваем, следим за качеством движения
+  if (liftMode === 'tech') {
+    if (!history.length) {
+      return {
+        status: 'neutral',
+        title: 'Режим техники',
+        text: 'Возьми вес, с которым спокойно выполнишь 12–15 повторений и сохранишь технику до последнего. Это база для дальнейшего роста.'
+      };
+    }
+    const lastTech = history[0];
+    return {
+      status: 'neutral',
+      title: 'Режим техники',
+      text: `Прошлый рабочий вес — <b>${lastTech.maxWeight} кг</b>. Сегодня работаем на качество: тот же вес или на 10% меньше, 10–12 повторений, пауза в нижней точке. Прибавляем только тогда, когда движение чистое во всех подходах.`
+    };
+  }
+
   if (!history.length) {
     return {
       status: 'neutral',
@@ -2607,6 +2674,9 @@ function renderWorkoutView() {
         </div>
       `;
     }
+
+    // Режим тренировки: техника или рекорд
+    html += liftModeSwitch();
 
     // Set rows (Ergonomic Tap-to-Select instead of tiny manual inputs)
     html += `<div class="sets-list">`;
