@@ -4227,7 +4227,8 @@ function openBackupModal() {
     <div style="display:flex; flex-direction:column; gap:10px">
       <button class="btn" onclick="exportTableCsv()">📊 Выгрузить данные в таблицу (CSV для Excel)</button>
       <button class="btn" style="background:var(--card-hover); border:1px solid var(--card-border); color:var(--txt)" onclick="exportBackupJson()">📥 Скачать бэкап (JSON)</button>
-      
+      <button class="btn" style="background:var(--card-hover); border:1px solid var(--card-border); color:var(--txt)" onclick="runRecovery()">🔧 Восстановить данные из памяти устройства</button>
+
       <div style="margin-top:10px">
         <label class="field-label">Восстановить из файла</label>
         <input type="file" id="importJsonFileInput" accept=".json" class="field-input" onchange="importBackupJson(event)">
@@ -4509,6 +4510,122 @@ function openLegalPolicySheet() {
   showLegalSheet(true);
 }
 
+/* =========================================================
+   Восстановление данных из памяти устройства
+   =========================================================
+   Данные могут «пропасть», если сменилось пространство доступа
+   (префикс tk_…_ в ключах) или потерялся список fit_idx: записи
+   физически остаются в памяти, но приложение их не видит.
+   Здесь сканируем ВСЮ память, собираем всё приложение, расшифровываем
+   текущим токеном и заново сохраняем под текущим префиксом.
+   Ничего не удаляет — только добавляет недостающее.
+*/
+async function recoverFromDevice() {
+  const report = { records: 0, programs: false, active: false, locked: 0, scanned: 0 };
+  let keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+  } catch (e) { return report; }
+
+  const logical = {};
+  for (const full of keys) {
+    if (!full || full.indexOf('synchro_') !== 0) continue;
+    const rest = full.slice(8);
+    const m = rest.match(/^(?:tk_[0-9a-fA-F]{16}_|u_anon_)?(.+)$/);
+    if (!m) continue;
+    const lk = m[1];
+    if (!(lk.indexOf('w_') === 0 || lk === 'fit_idx' || lk === 'fit_programs' || lk === 'fit_active')) continue;
+    report.scanned++;
+    if (logical[lk] === undefined) logical[lk] = localStorage.getItem(full);
+  }
+
+  const decode = async (raw) => {
+    if (raw === null || raw === undefined) return null;
+    const dec = await CryptoHelper.decrypt(raw, Storage.userToken);
+    if (dec === null && String(raw).indexOf('enc_v1:') === 0) report.locked++;
+    return dec;
+  };
+
+  const recoveredIds = [];
+
+  // 1) завершённые тренировки
+  for (const lk in logical) {
+    if (lk.indexOf('w_') !== 0) continue;
+    const dec = await decode(logical[lk]);
+    if (!dec) continue;
+    let w = null;
+    try { w = JSON.parse(dec); } catch (e) { continue; }
+    if (w && w.id) {
+      if (!state.workouts[w.id]) { state.workouts[w.id] = w; recoveredIds.push(w.id); report.records++; }
+      if (!state.workoutIds.includes(w.id)) state.workoutIds.push(w.id);
+    }
+  }
+
+  // 2) программа (если сейчас стоит встроенная по умолчанию — вернуть пользовательскую)
+  let curProgs = null;
+  try { curProgs = await Storage.getItem('fit_programs'); } catch (e) {}
+  if (!(curProgs && Array.isArray(curProgs) && curProgs.length)) {
+    for (const lk in logical) {
+      if (lk !== 'fit_programs') continue;
+      const dec = await decode(logical[lk]);
+      if (!dec) continue;
+      let p = null;
+      try { p = JSON.parse(dec); } catch (e) { continue; }
+      if (Array.isArray(p) && p.length) { state.programs = p; report.programs = true; break; }
+    }
+  }
+
+  // 3) незавершённая тренировка
+  if (!state.active) {
+    for (const lk in logical) {
+      if (lk !== 'fit_active') continue;
+      const dec = await decode(logical[lk]);
+      if (!dec) continue;
+      let a = null;
+      try { a = JSON.parse(dec); } catch (e) { continue; }
+      if (a && a.id) { state.active = a; report.active = true; break; }
+    }
+  }
+
+  // 4) сохранить найденное под текущим пространством
+  if (report.records || report.programs || report.active) {
+    for (const id of recoveredIds) { await Storage.setItem('w_' + id, state.workouts[id]); }
+    await Storage.setItem('fit_idx', state.workoutIds);
+    if (report.programs) await savePrograms();
+    if (report.active) await saveActiveWorkout();
+  }
+  return report;
+}
+
+async function runRecovery() {
+  const r = await recoverFromDevice();
+  render();
+  closeModal();
+  Haptic.ok();
+  if (r.records || r.programs || r.active) {
+    const parts = [];
+    if (r.records) parts.push(r.records + ' ' + plural(r.records, 'тренировка', 'тренировки', 'тренировок'));
+    if (r.programs) parts.push('программа');
+    if (r.active) parts.push('незавершённая тренировка');
+    alert('Восстановлено из памяти устройства: ' + parts.join(', ') + '.');
+  } else if (r.locked > 0) {
+    alert('Найдено ' + r.locked + ' зашифрованных записей, но они закрыты другим ключом ' +
+          '(другой аккаунт Telegram). Расшифровать нечем — восстановить их нельзя.\n\n' +
+          'Проверь: открой трекер именно кнопкой из бота, тем же Telegram-аккаунтом.');
+  } else {
+    alert('В памяти устройства данных не найдено (проверено записей-ключей: ' + r.scanned + ').\n\n' +
+          'Значит, память была очищена системой или браузером. Восстановить можно только из ' +
+          'скачанного ранее файла бэкапа (JSON).');
+  }
+}
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+  return many;
+}
+
 async function boot() {
   try {
     await Storage.initIdentity();
@@ -4567,6 +4684,18 @@ async function boot() {
   } catch (err) {
     console.error('Storage boot error:', err);
   }
+
+  // Автовосстановление: вернуть то, что осталось в памяти от другого пространства
+  // доступа или от потерянного списка записей. Ничего не удаляет, только добавляет.
+  try {
+    const rec = await recoverFromDevice();
+    if (rec.records || rec.programs || rec.active) {
+      const parts = [];
+      if (rec.records) parts.push(rec.records + ' ' + plural(rec.records, 'тренировка', 'тренировки', 'тренировок'));
+      if (rec.programs) parts.push('программа');
+      setTimeout(function() { toast('Восстановлено: ' + parts.join(', ')); }, 900);
+    }
+  } catch (e) { console.error('Recovery error:', e); }
 
   curView = state.active ? 'workout' : 'home';
   buildRestPresetChips();
