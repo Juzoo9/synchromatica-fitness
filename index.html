@@ -4561,18 +4561,24 @@ async function recoverFromDevice() {
     }
   }
 
-  // 2) программа (если сейчас стоит встроенная по умолчанию — вернуть пользовательскую)
+  // 2) программа: вернуть пользовательскую, если сейчас стоит встроенная по умолчанию
   let curProgs = null;
   try { curProgs = await Storage.getItem('fit_programs'); } catch (e) {}
-  if (!(curProgs && Array.isArray(curProgs) && curProgs.length)) {
+  const curIsUser = !!(curProgs && Array.isArray(curProgs) && curProgs.length &&
+                       JSON.stringify(curProgs) !== JSON.stringify(DEFAULT_PROGRAMS));
+  if (!curIsUser) {
+    let best = null;
     for (const lk in logical) {
       if (lk !== 'fit_programs') continue;
       const dec = await decode(logical[lk]);
       if (!dec) continue;
       let p = null;
       try { p = JSON.parse(dec); } catch (e) { continue; }
-      if (Array.isArray(p) && p.length) { state.programs = p; report.programs = true; break; }
+      if (!Array.isArray(p) || !p.length) continue;
+      if (JSON.stringify(p) === JSON.stringify(DEFAULT_PROGRAMS)) continue;
+      if (!best || p.length >= best.length) best = p;
     }
+    if (best) { state.programs = best; report.programs = true; }
   }
 
   // 3) незавершённая тренировка
