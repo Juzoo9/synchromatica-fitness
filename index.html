@@ -1411,9 +1411,9 @@ function cycleTheme() {
   applyTheme(next.id, false);
 }
 
-/* Режим тренировки: техника (по умолчанию) или рекорд */
-let liftMode = 'tech';
-try { liftMode = localStorage.getItem('synchro_lift_mode') || 'tech'; } catch (e) {}
+/* Режим тренировки: рекорд (по умолчанию) или техника */
+let liftMode = 'record';
+try { liftMode = localStorage.getItem('synchro_lift_mode') || 'record'; } catch (e) {}
 
 function setLiftMode(mode) {
   liftMode = mode === 'record' ? 'record' : 'tech';
@@ -1999,10 +1999,12 @@ function getExerciseProgressionAdvice(exId, beforeTs) {
       };
     }
     const lastTech = history[0];
+    const techWeight = Number(lastTech.maxWeight) || 0;
     return {
       status: 'neutral',
+      weight: techWeight,
       title: 'Режим техники',
-      text: `Прошлый рабочий вес — <b>${lastTech.maxWeight} кг</b>. Сегодня работаем на качество: тот же вес или на 10% меньше, 10–12 повторений, пауза в нижней точке. Прибавляем только тогда, когда движение чистое во всех подходах.`
+      text: `Рабочий вес сегодня — <b>${techWeight} кг</b> (как в прошлый раз). Работаем на качество: 10–12 повторений, пауза в нижней точке. Прибавку не делаем, пока движение не станет чистым во всех подходах.`
     };
   }
 
@@ -2922,7 +2924,7 @@ function buildWeightPresets(currentVal, advice, history) {
   const set = new Set();
   const cur = Number(currentVal) || 0;
 
-  if (advice && advice.suggestedWeight) set.add(Number(advice.suggestedWeight));
+  if (advice && advice.weight) set.add(Number(advice.weight));
   if (history && history.length && history[0].topSet && history[0].topSet.w) {
     set.add(Number(history[0].topSet.w));
   }
@@ -2950,7 +2952,7 @@ function openSetValuePicker(exId, setIdx, field) {
   let initialVal = Number(s[field]);
   if (!initialVal || isNaN(initialVal)) {
     if (field === 'w') {
-      initialVal = (advice && advice.suggestedWeight) || (history[0]?.topSet?.w) || 20;
+      initialVal = (advice && advice.weight) || (history[0]?.topSet?.w) || 20;
     } else {
       initialVal = (ex.targetReps) || (history[0]?.topSet?.r) || 10;
     }
@@ -2989,6 +2991,7 @@ function renderSetPickerSheet() {
       <div>
         <div style="font-size:12px; color:var(--acc-light); font-weight:700; text-transform:uppercase; letter-spacing:0.4px">Подход #${setIdx + 1} · ${isW ? 'Выбор веса' : 'Повторения'}</div>
         <div style="font-size:17px; font-weight:800; color:var(--txt); margin-top:2px">${esc(exName)}</div>
+        ${isW && advice && advice.weight ? `<div style="font-size:12px; color:var(--acc-light); margin-top:3px">Рекомендуемый рабочий вес: <b>${advice.weight} кг</b></div>` : ''}
       </div>
       <button class="iconbtn sm" onclick="closeModal()">✕</button>
     </div>
