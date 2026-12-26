@@ -1411,29 +1411,6 @@ function cycleTheme() {
   applyTheme(next.id, false);
 }
 
-/* Режим тренировки: рекорд (по умолчанию) или техника */
-let liftMode = 'record';
-try { liftMode = localStorage.getItem('synchro_lift_mode') || 'record'; } catch (e) {}
-
-function setLiftMode(mode) {
-  liftMode = mode === 'record' ? 'record' : 'tech';
-  try { localStorage.setItem('synchro_lift_mode', liftMode); } catch (e) {}
-  if (typeof Haptic !== 'undefined') Haptic.tick();
-  if (typeof render === 'function') render();
-}
-
-function liftModeSwitch() {
-  return `
-    <div class="mode-switch" role="group" aria-label="Режим тренировки">
-      <button type="button" class="mode-opt ${liftMode === 'tech' ? 'on' : ''}" onclick="setLiftMode('tech')">Техника</button>
-      <button type="button" class="mode-opt ${liftMode === 'record' ? 'on' : ''}" onclick="setLiftMode('record')">Рекорд</button>
-    </div>
-    <div class="mode-hint">${liftMode === 'tech'
-      ? 'Работаем на качество движения: вес умеренный, повторов больше.'
-      : 'Работаем на силу: вес выше, повторов меньше.'}</div>
-  `;
-}
-
 if (WTA) {
   try {
     WTA.ready();
@@ -1988,25 +1965,6 @@ function getExerciseHistory(exId, beforeTs) {
 // Science-based coach recommendation generator for an exercise
 function getExerciseProgressionAdvice(exId, beforeTs) {
   const history = getExerciseHistory(exId, beforeTs);
-
-  // Режим техники: вес не наращиваем, следим за качеством движения
-  if (liftMode === 'tech') {
-    if (!history.length) {
-      return {
-        status: 'neutral',
-        title: 'Режим техники',
-        text: 'Возьми вес, с которым спокойно выполнишь 12–15 повторений и сохранишь технику до последнего. Это база для дальнейшего роста.'
-      };
-    }
-    const lastTech = history[0];
-    const techWeight = Number(lastTech.maxWeight) || 0;
-    return {
-      status: 'neutral',
-      weight: techWeight,
-      title: 'Режим техники',
-      text: `Рабочий вес сегодня — <b>${techWeight} кг</b> (как в прошлый раз). Работаем на качество: 10–12 повторений, пауза в нижней точке. Прибавку не делаем, пока движение не станет чистым во всех подходах.`
-    };
-  }
 
   if (!history.length) {
     return {
@@ -2688,9 +2646,6 @@ function renderWorkoutView() {
         </div>
       `;
     }
-
-    // Режим тренировки: техника или рекорд
-    html += liftModeSwitch();
 
     // Set rows (Ergonomic Tap-to-Select instead of tiny manual inputs)
     html += `<div class="sets-list">`;
